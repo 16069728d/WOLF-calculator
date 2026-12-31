@@ -11,12 +11,10 @@
             --body-bg: #f1f5f9;
             --primary: #0f766e;
             --primary-light: #ccfbf1;
-            --accent: #2563eb;
             --border: #d1d5db;
             --text-main: #1f2937;
             --text-muted: #64748b;
             --card-bg: #ffffff;
-            --danger: #ef4444;
             --warn-bg: #fffbeb;
             --warn-border: #fde68a;
             --warn-text: #92400e;
@@ -58,11 +56,7 @@
             gap: 8px;
         }
 
-        .nav-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: -0.3px;
-        }
+        .nav-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
 
         .meta-bar {
             display: flex;
@@ -164,11 +158,7 @@
             padding-bottom: 8px;
         }
 
-        .task-title {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #0f172a;
-        }
+        .task-title { font-size: 1.05rem; font-weight: 800; color: #0f172a; }
 
         .pos-badge {
             font-size: 0.74rem;
@@ -184,16 +174,16 @@
         /* Visual + Info Grid */
         .task-visual-row {
             display: grid;
-            grid-template-columns: 170px 1fr;
-            gap: 14px;
+            grid-template-columns: 248px 1fr;
+            gap: 16px;
             margin-bottom: 14px;
             align-items: center;
         }
 
         .svg-box {
             background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
             padding: 6px;
             display: flex;
             justify-content: center;
@@ -201,18 +191,13 @@
         }
 
         .svg-box svg {
-            width: 156px;
-            height: 108px;
+            width: 236px;
+            height: 132px;
             display: block;
         }
 
-        .task-cues {
-            font-size: 0.84rem;
-            line-height: 1.42;
-            color: #334155;
-        }
-
-        .task-cues p { margin-bottom: 5px; }
+        .task-cues { font-size: 0.85rem; line-height: 1.45; color: #334155; }
+        .task-cues p { margin-bottom: 6px; }
         .task-cues strong { color: #0f172a; }
 
         .cap-note {
@@ -240,12 +225,7 @@
             margin-bottom: 12px;
         }
 
-        .timer-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
+        .timer-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
         .time-input {
             width: 82px;
@@ -269,7 +249,6 @@
             cursor: pointer;
             transition: 0.15s;
         }
-
         .btn-start { background: #0f766e; color: white; }
         .btn-start.running { background: #dc2626; }
         .btn-max { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
@@ -287,12 +266,7 @@
             justify-content: space-between;
         }
 
-        .fa-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
-        }
-
+        .fa-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
         .fa-grid label { cursor: pointer; display: block; }
         .fa-grid input { display: none; }
 
@@ -321,17 +295,8 @@
         .fa-grid input:checked + .fa-box .lbl { color: white; }
 
         /* Strength Inputs */
-        .strength-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-        }
-        .strength-field {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        .strength-grid { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .strength-field { display: flex; flex-direction: column; gap: 4px; }
         .strength-field label { font-size: 0.78rem; font-weight: 700; color: #475569; }
         .strength-field input {
             width: 95px;
@@ -357,16 +322,14 @@
             background: white;
             border-radius: 12px;
             padding: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
-
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 12px;
             margin: 16px 0;
         }
-
         .stat-box {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -450,9 +413,10 @@
         }
         #toast.show { visibility: visible; }
 
-        @media (max-width: 650px) {
+        @media (max-width: 680px) {
             .task-visual-row { grid-template-columns: 1fr; }
             .svg-box { width: 100%; }
+            .svg-box svg { width: 100%; max-width: 280px; height: auto; }
             .fa-grid { grid-template-columns: repeat(3, 1fr); }
             .footer-container { flex-direction: column; text-align: center; }
             .footer-btns { justify-content: center; }
@@ -482,8 +446,8 @@
         </div>
         <nav class="nav-tabs">
             <button class="tab-btn active" data-tab="all" onclick="filterTasks('all')">All 17 Tasks</button>
-            <button class="tab-btn" data-tab="side" onclick="filterTasks('side')">1–4 Side (Sh/Elb)</button>
-            <button class="tab-btn" data-tab="front" onclick="filterTasks('front')">5–8 Front Reach</button>
+            <button class="tab-btn" data-tab="side" onclick="filterTasks('side')">1–4 Side (Abduction/Ext)</button>
+            <button class="tab-btn" data-tab="front" onclick="filterTasks('front')">5–8 Front (Flexion/Reach)</button>
             <button class="tab-btn" data-tab="hand" onclick="filterTasks('hand')">9–17 Hand &amp; ADL</button>
             <button class="tab-btn" data-tab="summary" onclick="filterTasks('summary')">📋 Summary &amp; Copy</button>
         </nav>
@@ -569,175 +533,269 @@
 </div>
 
 <script>
-    // ==================== SIMPLE INLINE SVG VISUALIZATIONS ====================
-    const svgBase = (inner) => `
-        <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
+    // ==================== CLEAR CLINICAL SVG VISUALIZATIONS (240x135) ====================
+    const svgWrap = (tag, inner) => `
+        <svg viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
                 </marker>
             </defs>
+            <rect x="4" y="4" width="150" height="16" rx="4" fill="#e2e8f0"/>
+            <text x="10" y="15" font-size="8.5" font-weight="800" fill="#1e293b">${tag}</text>
             ${inner}
         </svg>`;
 
     const taskSvgs = {
-        1: svgBase(`
-            <rect x="70" y="58" width="82" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <line x1="76" y1="68" x2="76" y2="104" stroke="#64748b" stroke-width="3"/>
-            <line x1="146" y1="68" x2="146" y2="104" stroke="#64748b" stroke-width="3"/>
-            <circle cx="34" cy="30" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 34 41 L 34 74 L 54 74 L 54 102" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 34 50 L 52 72" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3,2"/>
-            <path d="M 34 50 L 76 54 L 108 54" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 55 70 Q 65 44 92 48" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="82" y="84" font-size="9" fill="#475569" font-weight="700">SIDE CHAIR</text>
+        // 1: FRONT VIEW — Shoulder Abduction (out to side), WHOLE FOREARM flat on table
+        1: svgWrap('FRONT VIEW · SH. ABDUCTION', `
+            <!-- Table on patient's side -->
+            <rect x="112" y="76" width="118" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="120" y1="86" x2="120" y2="128" stroke="#64748b" stroke-width="3"/>
+            <line x1="222" y1="86" x2="222" y2="128" stroke="#64748b" stroke-width="3"/>
+            <!-- Person facing forward -->
+            <circle cx="54" cy="40" r="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <rect x="34" y="54" width="40" height="44" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <!-- Non-tested arm in lap -->
+            <path d="M 36 60 L 28 84 L 46 92" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <!-- Tested arm starting in lap (dashed) -->
+            <path d="M 72 60 L 78 86 L 62 92" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="3,2"/>
+            <!-- Tested arm ABDUCTED out to side, forearm FLAT -->
+            <path d="M 72 60 L 122 72 L 188 72" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Green contact highlight under ENTIRE forearm + hand -->
+            <rect x="120" y="72" width="74" height="5" rx="2" fill="#22c55e"/>
+            <path d="M 88 94 Q 96 64 114 60" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="126" y="100" font-size="8.5" font-weight="800" fill="#15803d">✓ ENTIRE FOREARM</text>
+            <text x="126" y="111" font-size="8" font-weight="700" fill="#475569">+ HAND ON TABLE</text>
         `),
-        2: svgBase(`
-            <rect x="64" y="68" width="88" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <rect x="86" y="42" width="52" height="26" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <text x="101" y="59" font-size="9" fill="#92400e" font-weight="700">BOX</text>
-            <circle cx="30" cy="30" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 30 40 L 30 74 L 48 74" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 30 48 L 86 38 L 138 38 L 146 46" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 68 62 Q 70 36 88 34" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="68" y="92" font-size="8.5" fill="#475569" font-weight="700">HAND DROOPS OVER</text>
+
+        // 2: FRONT VIEW — Shoulder Abduction onto BOX, forearm flat, hand drooping
+        2: svgWrap('FRONT VIEW · SH. ABDUCTION', `
+            <!-- Table + Box -->
+            <rect x="106" y="88" width="126" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="132" y="54" width="74" height="34" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="158" y="75" font-size="10" fill="#92400e" font-weight="800">BOX</text>
+            <!-- Person facing forward -->
+            <circle cx="48" cy="40" r="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <rect x="28" y="54" width="40" height="44" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <!-- Tested arm abducted higher onto box, hand drooping over far edge -->
+            <path d="M 68 60 L 136 50 L 204 50 L 214 62" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Green contact highlight under forearm on box -->
+            <rect x="134" y="50" width="70" height="5" rx="2" fill="#22c55e"/>
+            <path d="M 96 82 Q 100 50 124 44" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="116" y="112" font-size="8.5" font-weight="800" fill="#15803d">✓ FOREARM FLAT ON BOX</text>
+            <text x="116" y="123" font-size="8" font-weight="700" fill="#475569">HAND DROOPS OVER EDGE</text>
         `),
-        3: svgBase(`
-            <rect x="18" y="18" width="128" height="72" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="114" y1="18" x2="114" y2="90" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="117" y="32" font-size="8" fill="#dc2626" font-weight="700">40cm</text>
-            <circle cx="34" cy="54" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 36 54 L 62 54 L 84 54" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
-            <path d="M 88 54 L 126 54" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="22" y="103" font-size="8.5" fill="#475569" font-weight="700">TOP VIEW: SLIDE HAND</text>
+
+        // 3: TOP VIEW — Elbow Extension to the side across 40cm line
+        3: svgWrap('TOP VIEW · ELBOW EXTENSION', `
+            <!-- Table top -->
+            <rect x="76" y="28" width="154" height="82" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="194" y1="28" x2="194" y2="110" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="197" y="42" font-size="8.5" fill="#dc2626" font-weight="800">40cm</text>
+            <!-- Person top-down (facing UP, table on right) -->
+            <rect x="18" y="44" width="44" height="24" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <circle cx="40" cy="56" r="10" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <!-- Start bent arm (dashed) -->
+            <path d="M 60 56 L 94 56 L 94 84" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3,2"/>
+            <!-- Extended arm -->
+            <path d="M 60 56 L 136 56 L 204 56" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="204" cy="56" r="5" fill="#22c55e"/>
+            <path d="M 104 80 L 182 80" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="82" y="124" font-size="8.5" font-weight="800" fill="#15803d">SLIDE HAND ACROSS 40cm LINE</text>
         `),
-        4: svgBase(`
-            <rect x="18" y="18" width="128" height="72" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="116" y1="18" x2="116" y2="90" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="119" y="32" font-size="8" fill="#dc2626" font-weight="700">40cm</text>
-            <path d="M 30 56 L 76 56" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
-            <rect x="78" y="45" width="22" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="82" y="59" font-size="8" fill="#1d4ed8" font-weight="800">1lb</text>
-            <path d="M 102 56 L 130 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="22" y="103" font-size="8.5" fill="#475569" font-weight="700">KEEP ELBOW ON TABLE</text>
+
+        // 4: TOP VIEW — Elbow Extension with 1lb weight (elbow pinned)
+        4: svgWrap('TOP VIEW · PUSH 1lb WEIGHT', `
+            <rect x="76" y="28" width="154" height="82" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="194" y1="28" x2="194" y2="110" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="197" y="42" font-size="8.5" fill="#dc2626" font-weight="800">40cm</text>
+            <!-- Person top-down -->
+            <rect x="18" y="44" width="44" height="24" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <circle cx="40" cy="56" r="10" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <!-- Arm pushing weight -->
+            <path d="M 60 56 L 106 56 L 154 56" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+            <!-- Elbow pin marker -->
+            <circle cx="106" cy="56" r="5" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+            <text x="82" y="44" font-size="7.5" fill="#92400e" font-weight="800">ELBOW DOWN</text>
+            <!-- 1 lb Weight -->
+            <rect x="158" y="45" width="26" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="163" y="59" font-size="8.5" fill="#1d4ed8" font-weight="800">1lb</text>
+            <path d="M 188 56 L 214 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="80" y="124" font-size="8.5" font-weight="800" fill="#475569">KEEP ELBOW ON TABLE · NO SWATTING</text>
         `),
-        5: svgBase(`
-            <rect x="66" y="58" width="84" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <line x1="78" y1="56" x2="78" y2="68" stroke="#ef4444" stroke-width="2"/>
-            <text x="72" y="82" font-size="8" fill="#dc2626" font-weight="700">2cm line</text>
-            <circle cx="34" cy="28" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 34 38 L 34 72 L 54 72 L 54 100" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 34 46 L 62 56 L 94 54" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 48 68 Q 58 44 86 48" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="12" y="104" font-size="8" fill="#475569" font-weight="700">FRONT CHAIR</text>
+
+        // 5: SIDE VIEW — Shoulder Flexion (forward), ONLY HAND touches table
+        5: svgWrap('SIDE VIEW · SH. FLEXION', `
+            <!-- Table in front of patient -->
+            <rect x="108" y="78" width="122" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="116" y1="88" x2="116" y2="128" stroke="#64748b" stroke-width="3"/>
+            <line x1="222" y1="88" x2="222" y2="128" stroke="#64748b" stroke-width="3"/>
+            <!-- 2cm line -->
+            <line x1="126" y1="74" x2="126" y2="90" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="118" y="102" font-size="8" fill="#dc2626" font-weight="800">2cm</text>
+            <!-- Person side profile facing RIGHT -->
+            <circle cx="50" cy="36" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 50 47 L 50 86 L 82 86 L 82 124" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Arm flexing FORWARD, forearm lifted, ONLY HAND touches table -->
+            <path d="M 50 56 L 94 60 L 142 74" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Bright green contact dot ONLY at hand -->
+            <circle cx="144" cy="75" r="6" fill="#22c55e"/>
+            <path d="M 74 80 Q 86 48 124 54" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="132" y="114" font-size="8.5" font-weight="800" fill="#15803d">✓ HAND ONLY PAST 2cm</text>
+            <text x="132" y="125" font-size="8" font-weight="700" fill="#475569">(FOREARM NOT FLAT)</text>
         `),
-        6: svgBase(`
-            <rect x="62" y="68" width="88" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <rect x="96" y="42" width="46" height="26" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <text x="108" y="59" font-size="9" fill="#92400e" font-weight="700">BOX</text>
-            <circle cx="32" cy="30" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 32 40 L 32 74 L 50 74" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 32 48 L 72 48 L 114 39" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 74 62 Q 78 36 98 34" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="68" y="92" font-size="8.5" fill="#475569" font-weight="700">HEEL PAST BOX EDGE</text>
+
+        // 6: SIDE VIEW — Shoulder Flexion (forward) onto BOX, ONLY HAND touches box
+        6: svgWrap('SIDE VIEW · SH. FLEXION', `
+            <!-- Table + Box -->
+            <rect x="104" y="88" width="126" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="150" y="54" width="66" height="34" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="172" y="75" font-size="10" fill="#92400e" font-weight="800">BOX</text>
+            <!-- Person side profile facing RIGHT -->
+            <circle cx="46" cy="38" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 46 49 L 46 88 L 76 88 L 76 124" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Arm flexing FORWARD & UP, hand past box edge -->
+            <path d="M 46 58 L 106 44 L 166 51" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="168" cy="52" r="6" fill="#22c55e"/>
+            <path d="M 118 82 Q 124 44 148 40" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="112" y="114" font-size="8.5" font-weight="800" fill="#15803d">✓ HEEL OF HAND PAST EDGE</text>
         `),
-        7: svgBase(`
-            <rect x="62" y="68" width="88" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <rect x="98" y="42" width="44" height="26" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <circle cx="30" cy="30" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <line x1="20" y1="36" x2="20" y2="78" stroke="#64748b" stroke-width="4"/>
-            <path d="M 30 40 L 30 74 L 48 74" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 30 48 L 76 46 L 112 39" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
-            <rect x="62" y="38" width="24" height="14" rx="3" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.5"/>
-            <text x="66" y="48" font-size="7.5" fill="#6b21a8" font-weight="800">CUFF</text>
-            <text x="16" y="96" font-size="8" fill="#475569" font-weight="700">BACK AGAINST CHAIR</text>
+
+        // 7: SIDE VIEW — Weight to Box (Back flat against chair)
+        7: svgWrap('SIDE VIEW · LIFT CUFF WT.', `
+            <!-- Chair Back with green check -->
+            <line x1="34" y1="42" x2="34" y2="96" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+            <text x="10" y="112" font-size="8" font-weight="800" fill="#15803d">BACK FLAT</text>
+            <!-- Table + Box -->
+            <rect x="104" y="88" width="126" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="154" y="54" width="62" height="34" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="174" y="75" font-size="10" fill="#92400e" font-weight="800">BOX</text>
+            <!-- Person -->
+            <circle cx="48" cy="38" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 48 49 L 48 88 L 78 88" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+            <!-- Arm with purple cuff weight -->
+            <path d="M 48 58 L 108 46 L 168 52" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+            <rect x="102" y="39" width="32" height="16" rx="4" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+            <text x="106" y="50" font-size="8" fill="#6b21a8" font-weight="800">CUFF</text>
+            <circle cx="170" cy="52" r="5" fill="#22c55e"/>
+            <text x="108" y="114" font-size="8.5" font-weight="800" fill="#6b21a8">NO TRUNK LEAN · MAX LBS</text>
         `),
-        8: svgBase(`
-            <rect x="18" y="18" width="128" height="72" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="46" y1="18" x2="46" y2="90" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="24" y="30" font-size="8" fill="#dc2626" font-weight="700">8cm</text>
-            <line x1="118" y1="18" x2="118" y2="90" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <text x="120" y="30" font-size="8" fill="#475569" font-weight="700">40cm</text>
-            <rect x="94" y="44" width="22" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="98" y="58" font-size="8" fill="#1d4ed8" font-weight="800">1lb</text>
-            <path d="M 90 55 L 40 55" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="20" y="103" font-size="8.5" fill="#475569" font-weight="700">PULL BY BENDING ELBOW</text>
+
+        // 8: SIDE VIEW — Reach & Retrieve (Pull back by bending elbow)
+        8: svgWrap('SIDE VIEW · ELBOW FLEXION', `
+            <rect x="92" y="80" width="138" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="118" y1="74" x2="118" y2="92" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="108" y="104" font-size="8" fill="#dc2626" font-weight="800">8cm</text>
+            <line x1="204" y1="74" x2="204" y2="92" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="194" y="104" font-size="8" fill="#475569" font-weight="700">40cm</text>
+            <!-- Person -->
+            <circle cx="44" cy="38" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 44 49 L 44 88 L 72 88" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+            <!-- Extended arm touching 1lb weight -->
+            <path d="M 44 58 L 116 66 L 180 68" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+            <rect x="182" y="57" width="26" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="187" y="71" font-size="8.5" fill="#1d4ed8" font-weight="800">1lb</text>
+            <!-- Pull arrow -->
+            <path d="M 180 46 L 118 46" fill="none" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arr)"/>
+            <text x="92" y="122" font-size="8.5" font-weight="800" fill="#15803d">PULL ACROSS 8cm (BEND ELBOW)</text>
         `),
-        9: svgBase(`
-            <circle cx="48" cy="34" r="16" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <line x1="56" y1="40" x2="64" y2="40" stroke="#334155" stroke-width="2"/>
-            <rect x="104" y="64" width="24" height="32" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-            <text x="107" y="83" font-size="8" fill="#991b1b" font-weight="800">CAN</text>
-            <path d="M 102 64 Q 90 36 72 38" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="18" y="105" font-size="8.5" fill="#475569" font-weight="700">CYLINDRICAL GRASP TO LIPS</text>
+
+        // 9: SIDE VIEW — Lift Can to Lips
+        9: svgWrap('SIDE VIEW · CYLINDRICAL GRASP', `
+            <circle cx="64" cy="48" r="18" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <line x1="76" y1="54" x2="84" y2="54" stroke="#334155" stroke-width="2.5"/>
+            <rect x="148" y="74" width="32" height="44" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="153" y="100" font-size="9.5" fill="#991b1b" font-weight="800">CAN</text>
+            <path d="M 146 74 Q 124 44 92 50" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+            <text x="18" y="126" font-size="8.5" font-weight="800" fill="#475569">LIFT WITHIN 1" OF LIPS · NO OVERHAND</text>
         `),
-        10: svgBase(`
-            <rect x="18" y="76" width="124" height="8" rx="2" fill="#cbd5e1"/>
-            <rect x="44" y="42" width="72" height="10" rx="2" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
-            <polygon points="116,42 128,47 116,52" fill="#fed7aa" stroke="#ca8a04"/>
-            <path d="M 80 72 L 80 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="20" y="28" font-size="9" fill="#0f766e" font-weight="800">3-JAW CHUCK (1.5" UP)</text>
-            <text x="24" y="101" font-size="8" fill="#475569" font-weight="700">PICK UP ON TABLE (NOT EDGE)</text>
+
+        // 10: CLOSE-UP — Lift Pencil
+        10: svgWrap('CLOSE-UP · 3-JAW CHUCK', `
+            <rect x="20" y="92" width="200" height="10" rx="2" fill="#cbd5e1"/>
+            <rect x="64" y="48" width="102" height="12" rx="2" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+            <polygon points="166,48 184,54 166,60" fill="#fed7aa" stroke="#ca8a04" stroke-width="1.5"/>
+            <path d="M 115 88 L 115 66" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+            <text x="130" y="80" font-size="9" fill="#0f766e" font-weight="800">≥ 1.5" UP</text>
+            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">PICK UP ON TABLE (NOT OVER EDGE)</text>
         `),
-        11: svgBase(`
-            <rect x="18" y="76" width="124" height="8" rx="2" fill="#cbd5e1"/>
-            <rect x="58" y="44" width="44" height="14" rx="7" fill="none" stroke="#2563eb" stroke-width="3"/>
-            <rect x="66" y="48" width="28" height="6" rx="3" fill="none" stroke="#2563eb" stroke-width="2"/>
-            <path d="M 80 72 L 80 61" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="26" y="28" font-size="9" fill="#0f766e" font-weight="800">PINCER GRASP (0.5" UP)</text>
-            <text x="24" y="101" font-size="8" fill="#475569" font-weight="700">PICK UP ON TABLE (NOT EDGE)</text>
+
+        // 11: CLOSE-UP — Lift Paper Clip
+        11: svgWrap('CLOSE-UP · PINCER GRASP', `
+            <rect x="20" y="92" width="200" height="10" rx="2" fill="#cbd5e1"/>
+            <rect x="86" y="48" width="68" height="20" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+            <rect x="98" y="54" width="44" height="8" rx="4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <path d="M 120 88 L 120 72" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+            <text x="134" y="83" font-size="9" fill="#0f766e" font-weight="800">≥ 0.5" UP</text>
+            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">THUMB + INDEX · NOT OVER EDGE</text>
         `),
-        12: svgBase(`
-            <rect x="16" y="78" width="128" height="8" rx="2" fill="#cbd5e1"/>
-            <rect x="22" y="66" width="28" height="10" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="2,2"/>
-            <rect x="110" y="66" width="28" height="10" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="2,2"/>
-            <rect x="66" y="66" width="28" height="10" rx="3" fill="#1e293b"/>
-            <rect x="66" y="54" width="28" height="10" rx="3" fill="#0f766e"/>
-            <rect x="66" y="42" width="28" height="10" rx="3" fill="#0f766e"/>
-            <path d="M 36 62 Q 44 38 62 46" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <path d="M 124 62 Q 116 38 98 46" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="24" y="102" font-size="8.5" fill="#475569" font-weight="700">STACK 2 ENDS ON CENTER</text>
+
+        // 12: FRONT VIEW — Stack Checkers
+        12: svgWrap('FRONT VIEW · STACK 3 CHECKERS', `
+            <rect x="20" y="94" width="200" height="10" rx="2" fill="#cbd5e1"/>
+            <rect x="34" y="80" width="38" height="12" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="3,2"/>
+            <rect x="168" y="80" width="38" height="12" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="3,2"/>
+            <rect x="101" y="80" width="38" height="12" rx="3" fill="#1e293b"/>
+            <rect x="101" y="66" width="38" height="12" rx="3" fill="#0f766e"/>
+            <rect x="101" y="52" width="38" height="12" rx="3" fill="#22c55e"/>
+            <path d="M 53 76 Q 66 44 96 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <path d="M 187 76 Q 174 44 144 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">TOP 2 CHECKERS OFF TABLE SURFACE</text>
         `),
-        13: svgBase(`
-            <rect x="16" y="24" width="128" height="58" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
-            <rect x="26" y="34" width="28" height="38" rx="2" fill="white" stroke="#0f766e" stroke-width="1.5"/>
-            <rect x="66" y="34" width="28" height="38" rx="2" fill="white" stroke="#0f766e" stroke-width="1.5"/>
-            <rect x="106" y="34" width="28" height="38" rx="2" fill="white" stroke="#0f766e" stroke-width="1.5"/>
-            <path d="M 32 52 Q 40 36 48 52" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <path d="M 72 52 Q 80 36 88 52" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <path d="M 112 52 Q 120 36 128 52" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
-            <text x="18" y="100" font-size="8.5" fill="#475569" font-weight="700">SLIDE &amp; FLIP SIDE-TO-SIDE</text>
+
+        // 13: TOP VIEW — Flip Cards
+        13: svgWrap('TOP VIEW · FLIP SIDE-TO-SIDE', `
+            <rect x="22" y="30" width="196" height="72" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="38" y="42" width="42" height="48" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+            <rect x="99" y="42" width="42" height="48" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+            <rect x="160" y="42" width="42" height="48" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+            <path d="M 46 66 Q 59 46 72 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <path d="M 107 66 Q 120 46 133 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <path d="M 168 66 Q 181 46 194 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="20" y="122" font-size="8.5" font-weight="800" fill="#475569">TESTED SIDE → CENTER → OPPOSITE</text>
         `),
-        14: svgBase(`
-            <rect x="52" y="22" width="56" height="58" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
-            <circle cx="80" cy="40" r="12" fill="white" stroke="#7e22ce" stroke-width="1.5"/>
-            <line x1="80" y1="40" x2="88" y2="34" stroke="#dc2626" stroke-width="2"/>
-            <rect x="66" y="58" width="28" height="14" rx="4" fill="#7e22ce"/>
-            <text x="20" y="98" font-size="8.5" fill="#6b21a8" font-weight="700">DYNAMOMETER (3 TRIALS, KG)</text>
+
+        // 14: CLOSE-UP — Grip Strength
+        14: svgWrap('STRENGTH · DYNAMOMETER', `
+            <rect x="86" y="28" width="68" height="72" rx="12" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+            <circle cx="120" cy="50" r="15" fill="white" stroke="#7e22ce" stroke-width="1.8"/>
+            <line x1="120" y1="50" x2="130" y2="42" stroke="#dc2626" stroke-width="2.5"/>
+            <rect x="102" y="72" width="36" height="16" rx="4" fill="#7e22ce"/>
+            <text x="28" y="122" font-size="8.5" font-weight="800" fill="#6b21a8">2ND SETTING · 3 TRIALS (MEAN KG)</text>
         `),
-        15: svgBase(`
-            <circle cx="80" cy="50" r="24" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-            <line x1="80" y1="30" x2="80" y2="70" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
-            <path d="M 52 44 A 30 30 0 0 1 108 44" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
-            <text x="38" y="20" font-size="8.5" fill="#0f766e" font-weight="800">90° ← 180° ARC → 90°</text>
-            <text x="22" y="96" font-size="8" fill="#475569" font-weight="700">LATERAL PINCER · RETURN VERT.</text>
+
+        // 15: FRONT VIEW — Turn Key in Lock
+        15: svgWrap('FRONT VIEW · LATERAL PINCER', `
+            <circle cx="120" cy="66" r="28" fill="#ffffff" stroke="#475569" stroke-width="2.2"/>
+            <line x1="120" y1="42" x2="120" y2="90" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 84 60 A 38 38 0 0 1 156 60" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+            <text x="166" y="64" font-size="9" fill="#0f766e" font-weight="800">90°</text>
+            <text x="58" y="64" font-size="9" fill="#0f766e" font-weight="800">90°</text>
+            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">TESTED SIDE → OPPOSITE → VERTICAL</text>
         `),
-        16: svgBase(`
-            <rect x="24" y="24" width="112" height="54" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-            <line x1="24" y1="51" x2="136" y2="51" stroke="#0284c7" stroke-dasharray="4,3" stroke-width="1.5"/>
-            <line x1="80" y1="24" x2="80" y2="78" stroke="#0f766e" stroke-dasharray="4,3" stroke-width="2"/>
-            <text x="30" y="42" font-size="8.5" fill="#0369a1" font-weight="700">1. Both hands</text>
-            <text x="86" y="68" font-size="8.5" fill="#0f766e" font-weight="700">2. Tested UE</text>
-            <text x="24" y="98" font-size="8.5" fill="#475569" font-weight="700">FOLD LENGTHWISE → HALF</text>
+
+        // 16: TOP VIEW — Fold Towel
+        16: svgWrap('TOP VIEW · 2-STEP FOLD', `
+            <rect x="36" y="32" width="168" height="68" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <line x1="36" y1="66" x2="204" y2="66" stroke="#0284c7" stroke-dasharray="5,3" stroke-width="2"/>
+            <line x1="120" y1="32" x2="120" y2="100" stroke="#0f766e" stroke-dasharray="5,3" stroke-width="2.5"/>
+            <text x="46" y="54" font-size="9" fill="#0369a1" font-weight="800">1. Both hands</text>
+            <text x="128" y="88" font-size="9" fill="#0f766e" font-weight="800">2. Tested UE</text>
+            <text x="26" y="122" font-size="8.5" font-weight="800" fill="#475569">LENGTHWISE → HALF WIDTHWISE</text>
         `),
-        17: svgBase(`
-            <rect x="20" y="72" width="60" height="8" fill="#cbd5e1"/>
-            <rect x="82" y="34" width="64" height="8" fill="#94a3b8"/>
-            <line x1="140" y1="42" x2="140" y2="96" stroke="#64748b" stroke-width="3"/>
-            <rect x="34" y="52" width="28" height="20" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <text x="38" y="65" font-size="8" fill="#92400e" font-weight="800">3lb</text>
-            <path d="M 52 50 Q 68 20 106 26" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="16" y="102" font-size="8.5" fill="#475569" font-weight="700">STANDING · LIFT TO 44" TABLE</text>
+
+        // 17: STANDING — Lift Basket to 44" Bedside Table
+        17: svgWrap('STANDING · LIFT TO 44" TABLE', `
+            <rect x="26" y="88" width="84" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <text x="30" y="108" font-size="8" fill="#475569" font-weight="700">29" DESK</text>
+            <rect x="126" y="42" width="96" height="8" rx="2" fill="#94a3b8" stroke="#475569"/>
+            <line x1="214" y1="50" x2="214" y2="112" stroke="#64748b" stroke-width="3"/>
+            <text x="134" y="64" font-size="8" fill="#475569" font-weight="800">44" BEDSIDE TABLE</text>
+            <rect x="46" y="64" width="38" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="56" y="80" font-size="9" fill="#92400e" font-weight="800">3lb</text>
+            <path d="M 74 60 Q 98 20 154 32" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+            <text x="26" y="124" font-size="8.5" font-weight="800" fill="#15803d">FAR EDGE PAST FAR EDGE · FEET STILL</text>
         `)
     };
 
@@ -745,44 +803,44 @@
     const wmftTasks = [
         {
             id: 1, group: 'side', type: 'timed', name: '1. Forearm to table (side)',
-            pos: 'Chair: Side',
+            pos: 'Chair: Side · Abduction',
             setup: 'Hands in lap, tested side next to table.',
-            goal: 'Abduct shoulder to place forearm (wrist & elbow) + hand on table.',
+            goal: 'Abduct shoulder to place entire forearm (wrist & elbow) + hand flat on table.',
             cap: ''
         },
         {
             id: 2, group: 'side', type: 'timed', name: '2. Forearm to box (side)',
-            pos: 'Chair: Side',
+            pos: 'Chair: Side · Abduction',
             setup: 'Forearm pronated on table (elbow at 14-cm line); box at 13.5-cm.',
-            goal: 'Place forearm flat on box (wrist past 2-cm line, elbow on box, hand drooping).',
+            goal: 'Abduct shoulder to place forearm flat on box (wrist past 2-cm line, elbow on box, hand drooping).',
             cap: ''
         },
         {
             id: 3, group: 'side', type: 'timed', name: '3. Extend elbow (to the side)',
-            pos: 'Chair: Side',
+            pos: 'Chair: Side · Elbow Ext.',
             setup: 'Table powdered; forearm on table, elbow at 14-cm line.',
             goal: 'Slide hand across table to extend elbow until thumb crosses 40-cm line (elbow may lift).',
             cap: 'Repeat if hand lifts off table.'
         },
         {
             id: 4, group: 'side', type: 'timed', name: '4. Extend elbow (side) — with 1 lb weight',
-            pos: 'Chair: Side',
+            pos: 'Chair: Side · Elbow Ext.',
             setup: '1 lb weight at ulnar edge of wrist; elbow at 14-cm line.',
             goal: 'Push weight across 40-cm line keeping elbow on table & forearm in contact with weight.',
             cap: 'Max FA = 3 if forearm loses contact; Max FA = 2 if excessive trunk lean / limited elbow ext.'
         },
         {
             id: 5, group: 'front', type: 'timed', name: '5. Hand to table (front)',
-            pos: 'Chair: Front',
+            pos: 'Chair: Front · Flexion',
             setup: 'Both hands in lap, hips against chair back.',
-            goal: 'Place hand on table with heel of hand & fingers past 2-cm line.',
+            goal: 'Flex shoulder forward to place hand on table with heel of hand & fingers past 2-cm line.',
             cap: ''
         },
         {
             id: 6, group: 'front', type: 'timed', name: '6. Hand to box (front)',
-            pos: 'Chair: Front',
+            pos: 'Chair: Front · Flexion',
             setup: 'Heel of tested hand past 2-cm line; box centered at 20-cm line.',
-            goal: 'Lift hand from table and place heel of hand past front edge of box.',
+            goal: 'Lift hand from table (forward flexion) and place heel of hand past front edge of box.',
             cap: ''
         },
         {
@@ -1084,7 +1142,6 @@
             }
         });
 
-        // Median Time
         let medianStr = '--';
         if (times.length > 0) {
             times.sort((a, b) => a - b);
@@ -1093,21 +1150,16 @@
             medianStr = med > 120 ? '120+ s' : `${med.toFixed(1)} s`;
         }
 
-        // Mean FA
         const meanFaStr = faCount > 0 ? `${(faSum / faCount).toFixed(2)} / 5` : '--';
-
-        // Weight to box
         const wtRaw = document.getElementById('weight-max').value.trim();
         const wtStr = wtRaw !== '' ? `${wtRaw} lbs` : '-- lbs';
 
-        // Grip strength (mean of entered trials)
         const grips = ['grip-1', 'grip-2', 'grip-3']
             .map(id => parseFloat(document.getElementById(id).value))
             .filter(v => !isNaN(v));
         const gripMeanStr = grips.length > 0 ? `${(grips.reduce((a, b) => a + b, 0) / grips.length).toFixed(1)} kg` : '-- kg';
         document.getElementById('grip-mean-pill').textContent = `Mean: ${gripMeanStr}`;
 
-        // Update Summary & Footer
         document.getElementById('sum-median').textContent = medianStr;
         document.getElementById('sum-fa-mean').textContent = meanFaStr;
         document.getElementById('sum-fa-total').textContent = `${faSum} / 75`;
