@@ -1,1 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMFT Bedside Calculator</title>
+    <style>
+        :root {
+            --nav-bg: #1e293b;
+            --nav-active: #3b82f6;
+            --body-bg: #f1f5f9;
+            --primary: #0f766e;
+            --primary-light: #ccfbf1;
+            --accent: #2563eb;
+            --border: #d1d5db;
+            --text-main: #1f2937;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --danger: #ef4444;
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-text: #92400e;
+        }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text-main);
+            padding-bottom: 135px;
+        }
+
+        /* Sticky Header */
+        .master-header {
+            background-color: var(--nav-bg);
+            color: white;
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.14);
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .meta-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .meta-select {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .meta-select option { color: #1e293b; background: white; }
+
+        .btn-fa-ref {
+            background: #f59e0b;
+            color: #0f172a;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-fa-ref:hover { background: #d97706; color: white; }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            border: none;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.2); color: white; }
+        .tab-btn.active { background: var(--nav-active); color: white; }
+
+        /* Main Layout */
+        .main-content {
+            max-width: 920px;
+            margin: 18px auto;
+            padding: 0 12px;
+        }
+
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+
+        /* FA Reference Drawer */
+        .fa-drawer {
+            display: none;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
+        .fa-drawer.open { display: block; }
+        .fa-drawer h3 { font-size: 0.95rem; color: #92400e; margin-bottom: 8px; }
+        .fa-drawer ul { list-style: none; display: grid; gap: 5px; }
+        .fa-drawer li strong { color: #0f172a; }
+
+        /* Task Card */
+        .task-card {
+            background: var(--card-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .task-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .pos-badge {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            background: #e0f2fe;
+            color: #0369a1;
+            white-space: nowrap;
+        }
+        .pos-badge.strength { background: #f3e8ff; color: #6b21a8; }
+
+        /* Visual + Info Grid */
+        .task-visual-row {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .svg-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .svg-box svg {
+            width: 156px;
+            height: 108px;
+            display: block;
+        }
+
+        .task-cues {
+            font-size: 0.84rem;
+            line-height: 1.42;
+            color: #334155;
+        }
+
+        .task-cues p { margin-bottom: 5px; }
+        .task-cues strong { color: #0f172a; }
+
+        .cap-note {
+            display: inline-block;
+            margin-top: 3px;
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            color: var(--warn-text);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* Timer & Input Row */
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+
+        .timer-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .time-input {
+            width: 82px;
+            padding: 7px 8px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: center;
+            color: #0f172a;
+        }
+        .time-input:focus { outline: none; border-color: var(--primary); }
+        .time-input.maxed { background: #fef2f2; border-color: #ef4444; color: #b91c1c; }
+
+        .btn-sm {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn-start { background: #0f766e; color: white; }
+        .btn-start.running { background: #dc2626; }
+        .btn-max { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .btn-max:hover { background: #fecaca; }
+        .btn-clr { background: #e2e8f0; color: #334155; }
+        .btn-clr:hover { background: #cbd5e1; }
+
+        /* FA Score Selector (0-5) */
+        .fa-section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .fa-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+        }
+
+        .fa-grid label { cursor: pointer; display: block; }
+        .fa-grid input { display: none; }
+
+        .fa-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            text-align: center;
+            transition: 0.15s;
+        }
+        .fa-box:hover { background: #f8fafc; border-color: #94a3b8; }
+        .fa-box .num { font-size: 1.05rem; font-weight: 800; color: #0f172a; }
+        .fa-box .lbl { font-size: 0.65rem; color: #64748b; margin-top: 2px; line-height: 1.1; }
+
+        .fa-grid input:checked + .fa-box {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        .fa-grid input:checked + .fa-box .num,
+        .fa-grid input:checked + .fa-box .lbl { color: white; }
+
+        /* Strength Inputs */
+        .strength-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .strength-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .strength-field label { font-size: 0.78rem; font-weight: 700; color: #475569; }
+        .strength-field input {
+            width: 95px;
+            padding: 8px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        .mean-pill {
+            background: #f3e8ff;
+            color: #6b21a8;
+            border: 1px solid #d8b4fe;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        /* Summary Panel */
+        .summary-panel-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+        .stat-box.highlight { background: #ecfdf5; border: 2px solid #10b981; }
+        .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+        .stat-val { font-size: 1.4rem; font-weight: 800; color: #0f172a; }
+        .stat-box.highlight .stat-val { color: #047857; }
+
+        .preview-box {
+            width: 100%;
+            min-height: 230px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #0f172a;
+            resize: vertical;
+        }
+
+        /* Sticky Footer */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: #0f172a;
+            color: white;
+            padding: 12px 16px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.18);
+            z-index: 999;
+        }
+
+        .footer-container {
+            max-width: 920px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .live-score-text { font-size: 0.92rem; font-weight: 700; }
+        .live-score-text span { color: #34d399; font-size: 1.15rem; }
+        .live-sub { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
+
+        .footer-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            border: none;
+            padding: 9px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-copy { background: #10b981; color: white; }
+        .btn-copy:hover { background: #059669; }
+        .btn-copy-full { background: #3b82f6; color: white; }
+        .btn-copy-full:hover { background: #2563eb; }
+        .btn-reset { background: #ef4444; color: white; }
+        .btn-reset:hover { background: #dc2626; }
+
+        #toast {
+            visibility: hidden;
+            position: fixed;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            z-index: 2000;
+        }
+        #toast.show { visibility: visible; }
+
+        @media (max-width: 650px) {
+            .task-visual-row { grid-template-columns: 1fr; }
+            .svg-box { width: 100%; }
+            .fa-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-container { flex-direction: column; text-align: center; }
+            .footer-btns { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="master-header">
+    <div class="nav-container">
+        <div class="header-top">
+            <div class="nav-title">🩺 Wolf Motor Function Test (WMFT)</div>
+            <div class="meta-bar">
+                <select id="arm-side" class="meta-select" onchange="calculateAll()">
+                    <option value="Left (More-affected)">Left (More-affected)</option>
+                    <option value="Right (More-affected)">Right (More-affected)</option>
+                    <option value="Left (Less-affected)">Left (Less-affected)</option>
+                    <option value="Right (Less-affected)">Right (Less-affected)</option>
+                </select>
+                <select id="test-stage" class="meta-select" onchange="calculateAll()">
+                    <option value="Pre-treatment">Pre-treatment</option>
+                    <option value="Post-treatment">Post-treatment</option>
+                    <option value="Follow-up">Follow-up</option>
+                </select>
+                <button type="button" class="btn-fa-ref" onclick="toggleFaRef()">📖 FA Scale (0–5)</button>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="all" onclick="filterTasks('all')">All 17 Tasks</button>
+            <button class="tab-btn" data-tab="side" onclick="filterTasks('side')">1–4 Side (Sh/Elb)</button>
+            <button class="tab-btn" data-tab="front" onclick="filterTasks('front')">5–8 Front Reach</button>
+            <button class="tab-btn" data-tab="hand" onclick="filterTasks('hand')">9–17 Hand &amp; ADL</button>
+            <button class="tab-btn" data-tab="summary" onclick="filterTasks('summary')">📋 Summary &amp; Copy</button>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+
+    <!-- Collapsible Functional Ability Scale Reference -->
+    <div id="fa-drawer" class="fa-drawer">
+        <h3>Functional Ability Scale (FAS 0–5) — Quick Reference</h3>
+        <ul>
+            <li><strong>0:</strong> Does not attempt with upper extremity (UE) being tested.</li>
+            <li><strong>1:</strong> UE being tested does not participate functionally; however, attempt is made to use the UE.</li>
+            <li><strong>2:</strong> Does, but requires assistance of the non-tested UE for minor readjustments/position change, or &gt;2 attempts, or very slowly.</li>
+            <li><strong>3:</strong> Does, but movement is influenced to some degree by synergy, or is performed slowly or with effort.</li>
+            <li><strong>4:</strong> Does; movement is close to normal, but slightly slower; may lack precision, fine coordination, or fluidity.</li>
+            <li><strong>5:</strong> Does; movement appears to be normal (compare with less-involved UE).</li>
+        </ul>
+    </div>
+
+    <!-- Tasks Container -->
+    <div id="tasks-view" class="view-panel active">
+        <div id="tasks-container"></div>
+    </div>
+
+    <!-- Summary View -->
+    <div id="summary-view" class="view-panel">
+        <div class="summary-panel-card">
+            <h2 style="color: var(--primary); margin-bottom: 4px;">WMFT Summary &amp; CMS Charting</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+                Median time is calculated across completed timed tasks (max 120s per task; 120+ counted as &gt;120s).
+            </p>
+
+            <div class="summary-grid">
+                <div class="stat-box highlight">
+                    <div class="stat-label">MEDIAN TIME (15 Tasks)</div>
+                    <div class="stat-val" id="sum-median">--</div>
+                </div>
+                <div class="stat-box highlight">
+                    <div class="stat-label">MEAN FA SCORE (0–5)</div>
+                    <div class="stat-val" id="sum-fa-mean">--</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">TOTAL FA SCORE</div>
+                    <div class="stat-val" id="sum-fa-total">0 / 75</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">TASK 7: WEIGHT TO BOX</div>
+                    <div class="stat-val" id="sum-weight">-- lbs</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">TASK 14: MEAN GRIP</div>
+                    <div class="stat-val" id="sum-grip">-- kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">TIMED TASKS SCORED</div>
+                    <div class="stat-val" id="sum-completed">0 / 15</div>
+                </div>
+            </div>
+
+            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; color: #334155;">CMS Plain-Text Preview:</div>
+            <textarea id="cms-preview" class="preview-box" readonly></textarea>
+        </div>
+    </div>
+
+</main>
+
+<div id="toast">Copied to clipboard!</div>
+
+<div class="sticky-footer">
+    <div class="footer-container">
+        <div>
+            <div class="live-score-text">Median Time: <span id="ft-median">--</span> &nbsp;|&nbsp; Mean FA: <span id="ft-fa">--</span></div>
+            <div class="live-sub" id="ft-sub">FA Total: 0/75 · Wt: -- lbs · Grip: -- kg · Scored: 0/15</div>
+        </div>
+        <div class="footer-btns">
+            <button type="button" class="btn btn-copy" onclick="copyText('summary')">Copy Summary</button>
+            <button type="button" class="btn btn-copy-full" onclick="copyText('full')">Copy Full</button>
+            <button type="button" class="btn btn-reset" onclick="resetAll()">Reset</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== SIMPLE INLINE SVG VISUALIZATIONS ====================
+    const svgBase = (inner) => `
+        <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                </marker>
+            </defs>
+            ${inner}
+        </svg>`;
+
+    const taskSvgs = {
+        1: svgBase(`
+            <rect x="70" y="58" width="82" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="76" y1="68" x2="76" y2="104" stroke="#64748b" stroke-width="3"/>
+            <line x1="146" y1="68" x2="146" y2="104" stroke="#64748b" stroke-width="3"/>
+            <circle cx="34" cy="30" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 34 41 L 34 74 L 54 74 L 54 102" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 34 50 L 52 72" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3,2"/>
+            <path d="M 34 50 L 76 54 L 108 54" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 55 70 Q 65 44 92 48" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="82" y="84" font-size="9" fill="#475569" font-weight="700">SIDE CHAIR</text>
+        `),
+        2: svgBase(`
+            <rect x="64" y="68" width="88" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="86" y="42" width="52" height="26" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="101" y="59" font-size="9" fill="#92400e" font-weight="700">BOX</text>
+            <circle cx="30" cy="30" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 30 40 L 30 74 L 48 74" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 30 48 L 86 38 L 138 38 L 146 46" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 68 62 Q 70 36 88 34" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="68" y="92" font-size="8.5" fill="#475569" font-weight="700">HAND DROOPS OVER</text>
+        `),
+        3: svgBase(`
+            <rect x="18" y="18" width="128" height="72" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="114" y1="18" x2="114" y2="90" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="117" y="32" font-size="8" fill="#dc2626" font-weight="700">40cm</text>
+            <circle cx="34" cy="54" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 36 54 L 62 54 L 84 54" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 88 54 L 126 54" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="22" y="103" font-size="8.5" fill="#475569" font-weight="700">TOP VIEW: SLIDE HAND</text>
+        `),
+        4: svgBase(`
+            <rect x="18" y="18" width="128" height="72" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="116" y1="18" x2="116" y2="90" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="119" y="32" font-size="8" fill="#dc2626" font-weight="700">40cm</text>
+            <path d="M 30 56 L 76 56" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+            <rect x="78" y="45" width="22" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="82" y="59" font-size="8" fill="#1d4ed8" font-weight="800">1lb</text>
+            <path d="M 102 56 L 130 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="22" y="103" font-size="8.5" fill="#475569" font-weight="700">KEEP ELBOW ON TABLE</text>
+        `),
+        5: svgBase(`
+            <rect x="66" y="58" width="84" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="78" y1="56" x2="78" y2="68" stroke="#ef4444" stroke-width="2"/>
+            <text x="72" y="82" font-size="8" fill="#dc2626" font-weight="700">2cm line</text>
+            <circle cx="34" cy="28" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 34 38 L 34 72 L 54 72 L 54 100" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 34 46 L 62 56 L 94 54" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 48 68 Q 58 44 86 48" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="12" y="104" font-size="8" fill="#475569" font-weight="700">FRONT CHAIR</text>
+        `),
+        6: svgBase(`
+            <rect x="62" y="68" width="88" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="96" y="42" width="46" height="26" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="108" y="59" font-size="9" fill="#92400e" font-weight="700">BOX</text>
+            <circle cx="32" cy="30" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <path d="M 32 40 L 32 74 L 50 74" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 32 48 L 72 48 L 114 39" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 74 62 Q 78 36 98 34" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="68" y="92" font-size="8.5" fill="#475569" font-weight="700">HEEL PAST BOX EDGE</text>
+        `),
+        7: svgBase(`
+            <rect x="62" y="68" width="88" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="98" y="42" width="44" height="26" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <circle cx="30" cy="30" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <line x1="20" y1="36" x2="20" y2="78" stroke="#64748b" stroke-width="4"/>
+            <path d="M 30 40 L 30 74 L 48 74" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 30 48 L 76 46 L 112 39" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+            <rect x="62" y="38" width="24" height="14" rx="3" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.5"/>
+            <text x="66" y="48" font-size="7.5" fill="#6b21a8" font-weight="800">CUFF</text>
+            <text x="16" y="96" font-size="8" fill="#475569" font-weight="700">BACK AGAINST CHAIR</text>
+        `),
+        8: svgBase(`
+            <rect x="18" y="18" width="128" height="72" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="46" y1="18" x2="46" y2="90" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="24" y="30" font-size="8" fill="#dc2626" font-weight="700">8cm</text>
+            <line x1="118" y1="18" x2="118" y2="90" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <text x="120" y="30" font-size="8" fill="#475569" font-weight="700">40cm</text>
+            <rect x="94" y="44" width="22" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="98" y="58" font-size="8" fill="#1d4ed8" font-weight="800">1lb</text>
+            <path d="M 90 55 L 40 55" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="20" y="103" font-size="8.5" fill="#475569" font-weight="700">PULL BY BENDING ELBOW</text>
+        `),
+        9: svgBase(`
+            <circle cx="48" cy="34" r="16" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <line x1="56" y1="40" x2="64" y2="40" stroke="#334155" stroke-width="2"/>
+            <rect x="104" y="64" width="24" height="32" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="107" y="83" font-size="8" fill="#991b1b" font-weight="800">CAN</text>
+            <path d="M 102 64 Q 90 36 72 38" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="18" y="105" font-size="8.5" fill="#475569" font-weight="700">CYLINDRICAL GRASP TO LIPS</text>
+        `),
+        10: svgBase(`
+            <rect x="18" y="76" width="124" height="8" rx="2" fill="#cbd5e1"/>
+            <rect x="44" y="42" width="72" height="10" rx="2" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+            <polygon points="116,42 128,47 116,52" fill="#fed7aa" stroke="#ca8a04"/>
+            <path d="M 80 72 L 80 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="20" y="28" font-size="9" fill="#0f766e" font-weight="800">3-JAW CHUCK (1.5" UP)</text>
+            <text x="24" y="101" font-size="8" fill="#475569" font-weight="700">PICK UP ON TABLE (NOT EDGE)</text>
+        `),
+        11: svgBase(`
+            <rect x="18" y="76" width="124" height="8" rx="2" fill="#cbd5e1"/>
+            <rect x="58" y="44" width="44" height="14" rx="7" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <rect x="66" y="48" width="28" height="6" rx="3" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <path d="M 80 72 L 80 61" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="26" y="28" font-size="9" fill="#0f766e" font-weight="800">PINCER GRASP (0.5" UP)</text>
+            <text x="24" y="101" font-size="8" fill="#475569" font-weight="700">PICK UP ON TABLE (NOT EDGE)</text>
+        `),
+        12: svgBase(`
+            <rect x="16" y="78" width="128" height="8" rx="2" fill="#cbd5e1"/>
+            <rect x="22" y="66" width="28" height="10" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="2,2"/>
+            <rect x="110" y="66" width="28" height="10" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="2,2"/>
+            <rect x="66" y="66" width="28" height="10" rx="3" fill="#1e293b"/>
+            <rect x="66" y="54" width="28" height="10" rx="3" fill="#0f766e"/>
+            <rect x="66" y="42" width="28" height="10" rx="3" fill="#0f766e"/>
+            <path d="M 36 62 Q 44 38 62 46" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <path d="M 124 62 Q 116 38 98 46" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="24" y="102" font-size="8.5" fill="#475569" font-weight="700">STACK 2 ENDS ON CENTER</text>
+        `),
+        13: svgBase(`
+            <rect x="16" y="24" width="128" height="58" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+            <rect x="26" y="34" width="28" height="38" rx="2" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+            <rect x="66" y="34" width="28" height="38" rx="2" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+            <rect x="106" y="34" width="28" height="38" rx="2" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+            <path d="M 32 52 Q 40 36 48 52" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <path d="M 72 52 Q 80 36 88 52" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <path d="M 112 52 Q 120 36 128 52" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="18" y="100" font-size="8.5" fill="#475569" font-weight="700">SLIDE &amp; FLIP SIDE-TO-SIDE</text>
+        `),
+        14: svgBase(`
+            <rect x="52" y="22" width="56" height="58" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+            <circle cx="80" cy="40" r="12" fill="white" stroke="#7e22ce" stroke-width="1.5"/>
+            <line x1="80" y1="40" x2="88" y2="34" stroke="#dc2626" stroke-width="2"/>
+            <rect x="66" y="58" width="28" height="14" rx="4" fill="#7e22ce"/>
+            <text x="20" y="98" font-size="8.5" fill="#6b21a8" font-weight="700">DYNAMOMETER (3 TRIALS, KG)</text>
+        `),
+        15: svgBase(`
+            <circle cx="80" cy="50" r="24" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+            <line x1="80" y1="30" x2="80" y2="70" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 52 44 A 30 30 0 0 1 108 44" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+            <text x="38" y="20" font-size="8.5" fill="#0f766e" font-weight="800">90° ← 180° ARC → 90°</text>
+            <text x="22" y="96" font-size="8" fill="#475569" font-weight="700">LATERAL PINCER · RETURN VERT.</text>
+        `),
+        16: svgBase(`
+            <rect x="24" y="24" width="112" height="54" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <line x1="24" y1="51" x2="136" y2="51" stroke="#0284c7" stroke-dasharray="4,3" stroke-width="1.5"/>
+            <line x1="80" y1="24" x2="80" y2="78" stroke="#0f766e" stroke-dasharray="4,3" stroke-width="2"/>
+            <text x="30" y="42" font-size="8.5" fill="#0369a1" font-weight="700">1. Both hands</text>
+            <text x="86" y="68" font-size="8.5" fill="#0f766e" font-weight="700">2. Tested UE</text>
+            <text x="24" y="98" font-size="8.5" fill="#475569" font-weight="700">FOLD LENGTHWISE → HALF</text>
+        `),
+        17: svgBase(`
+            <rect x="20" y="72" width="60" height="8" fill="#cbd5e1"/>
+            <rect x="82" y="34" width="64" height="8" fill="#94a3b8"/>
+            <line x1="140" y1="42" x2="140" y2="96" stroke="#64748b" stroke-width="3"/>
+            <rect x="34" y="52" width="28" height="20" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="38" y="65" font-size="8" fill="#92400e" font-weight="800">3lb</text>
+            <path d="M 52 50 Q 68 20 106 26" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="16" y="102" font-size="8.5" fill="#475569" font-weight="700">STANDING · LIFT TO 44" TABLE</text>
+        `)
+    };
+
+    // ==================== 17 WMFT TASK DEFINITIONS ====================
+    const wmftTasks = [
+        {
+            id: 1, group: 'side', type: 'timed', name: '1. Forearm to table (side)',
+            pos: 'Chair: Side',
+            setup: 'Hands in lap, tested side next to table.',
+            goal: 'Abduct shoulder to place forearm (wrist & elbow) + hand on table.',
+            cap: ''
+        },
+        {
+            id: 2, group: 'side', type: 'timed', name: '2. Forearm to box (side)',
+            pos: 'Chair: Side',
+            setup: 'Forearm pronated on table (elbow at 14-cm line); box at 13.5-cm.',
+            goal: 'Place forearm flat on box (wrist past 2-cm line, elbow on box, hand drooping).',
+            cap: ''
+        },
+        {
+            id: 3, group: 'side', type: 'timed', name: '3. Extend elbow (to the side)',
+            pos: 'Chair: Side',
+            setup: 'Table powdered; forearm on table, elbow at 14-cm line.',
+            goal: 'Slide hand across table to extend elbow until thumb crosses 40-cm line (elbow may lift).',
+            cap: 'Repeat if hand lifts off table.'
+        },
+        {
+            id: 4, group: 'side', type: 'timed', name: '4. Extend elbow (side) — with 1 lb weight',
+            pos: 'Chair: Side',
+            setup: '1 lb weight at ulnar edge of wrist; elbow at 14-cm line.',
+            goal: 'Push weight across 40-cm line keeping elbow on table & forearm in contact with weight.',
+            cap: 'Max FA = 3 if forearm loses contact; Max FA = 2 if excessive trunk lean / limited elbow ext.'
+        },
+        {
+            id: 5, group: 'front', type: 'timed', name: '5. Hand to table (front)',
+            pos: 'Chair: Front',
+            setup: 'Both hands in lap, hips against chair back.',
+            goal: 'Place hand on table with heel of hand & fingers past 2-cm line.',
+            cap: ''
+        },
+        {
+            id: 6, group: 'front', type: 'timed', name: '6. Hand to box (front)',
+            pos: 'Chair: Front',
+            setup: 'Heel of tested hand past 2-cm line; box centered at 20-cm line.',
+            goal: 'Lift hand from table and place heel of hand past front edge of box.',
+            cap: ''
+        },
+        {
+            id: 7, group: 'front', type: 'weight', name: '7. Weight to box (Strength)',
+            pos: 'Chair: Front · Strength',
+            setup: 'Cuff weights stacked on forearm (distal to elbow); box at 20-cm line.',
+            goal: 'Lift maximum weight (up to 20 lbs, +2 lb increments) onto box keeping entire back against chair.',
+            cap: 'Not timed · No FA score. Rest 2 min every 3 trials.'
+        },
+        {
+            id: 8, group: 'front', type: 'timed', name: '8. Reach and retrieve',
+            pos: 'Chair: Front-Close',
+            setup: '1 lb weight beyond 40-cm line; elbow extended, palm touching weight.',
+            goal: 'Pull weight across 8-cm line by bending elbow only (keep hand in contact).',
+            cap: 'If unable to maintain start position without assist → FA = 0, Time = 120+.'
+        },
+        {
+            id: 9, group: 'hand', type: 'timed', name: '9. Lift can',
+            pos: 'Chair: Front',
+            setup: 'Unopened 12-oz can at midline, beyond 20-cm line.',
+            goal: 'Lift can to within ~1 inch of lips using cylindrical grasp (no overhand grasp).',
+            cap: 'If overhand grasp used, repeat once; if still incorrect → 120+.'
+        },
+        {
+            id: 10, group: 'hand', type: 'timed', name: '10. Lift pencil',
+            pos: 'Chair: Front',
+            setup: '7" 6-sided pencil parallel at 20-cm line.',
+            goal: 'Pick up pencil on table (not over edge) using 3-jaw chuck grasp; lift ≥1.5".',
+            cap: 'Max FA = 2 if wrong grasp; Max FA = 3 if immediately dropped.'
+        },
+        {
+            id: 11, group: 'hand', type: 'timed', name: '11. Lift paper clip',
+            pos: 'Chair: Front',
+            setup: '2" coated paper clip at 20-cm line (wide end toward tested side).',
+            goal: 'Pick up on table (not over edge) with pincer grasp; lift ≥0.5".',
+            cap: 'Max FA = 2 if wrong grasp; Max FA = 3 if immediately dropped.'
+        },
+        {
+            id: 12, group: 'hand', type: 'timed', name: '12. Stack checkers',
+            pos: 'Chair: Front',
+            setup: '3 checkers at 20-cm line, 4.5-cm apart (middle at midline).',
+            goal: 'Stack both end checkers onto center checker (top 2 must not touch table).',
+            cap: 'Do not deduct FA points for imperfect alignment.'
+        },
+        {
+            id: 13, group: 'hand', type: 'timed', name: '13. Flip cards',
+            pos: 'Chair: Front',
+            setup: '3 index cards (3"×5") at 20-cm line, 3-cm apart.',
+            goal: 'Slide each over table edge & flip side-to-side (tested side → center → opposite).',
+            cap: 'Max FA = 2 if >2 attempts on any card; Max FA = 3 if not flipped side-to-side.'
+        },
+        {
+            id: 14, group: 'hand', type: 'grip', name: '14. Grip strength (Dynamometer)',
+            pos: 'Chair: Front-Close · Strength',
+            setup: 'Elbow flexed on table, forearm neutral, dynamometer on 2nd setting.',
+            goal: 'Squeeze maximally for ≥3 seconds × 3 trials (1-min rest between trials).',
+            cap: 'Not timed · No FA score. Mean of 3 trials (kg) calculated automatically.'
+        },
+        {
+            id: 15, group: 'hand', type: 'timed', name: '15. Turn key in lock',
+            pos: 'Chair: Front',
+            setup: '45° lock board at 8-cm line, centered.',
+            goal: 'Lateral pincer grasp: turn key to tested side → opposite side → back to vertical.',
+            cap: 'Max FA = 3 if wrong sequence or non-lateral pincer grasp.'
+        },
+        {
+            id: 16, group: 'hand', type: 'timed', name: '16. Fold towel',
+            pos: 'Chair: Front',
+            setup: 'Face towel flat at 8-cm line.',
+            goal: 'Grasp far corners with both hands & fold lengthwise; then fold in half widthwise with tested arm only.',
+            cap: 'Ends should be aligned within ~1.5 inches.'
+        },
+        {
+            id: 17, group: 'hand', type: 'timed', name: '17. Lift basket',
+            pos: 'Standing',
+            setup: 'Basket (with 3 lb weight) at 8-cm line; 44" bedside table on tested side.',
+            goal: 'Grasp handle from underneath & place basket with far edge past far edge of bedside table.',
+            cap: 'Max FA = 3 if feet move, trunk rotates significantly, or wrong edge crosses first.'
+        }
+    ];
+
+    const faShortLabels = ['No attempt', 'Non-func.', 'Assisted', 'Synergy/Slow', 'Near normal', 'Normal'];
+
+    // ==================== BUILD UI ====================
+    function buildTasks() {
+        const container = document.getElementById('tasks-container');
+        container.innerHTML = wmftTasks.map(t => {
+            let controlsHtml = '';
+            if (t.type === 'timed') {
+                controlsHtml = `
+                    <div class="controls-row">
+                        <div class="timer-group">
+                            <span style="font-size:0.82rem; font-weight:700; color:#475569;">Time (s):</span>
+                            <input type="text" id="time-${t.id}" class="time-input" placeholder="0.0" oninput="handleManualTime(${t.id})">
+                            <button type="button" id="btn-timer-${t.id}" class="btn-sm btn-start" onclick="toggleTimer(${t.id})">▶ Start</button>
+                            <button type="button" class="btn-sm btn-max" onclick="setMaxTime(${t.id})">120+</button>
+                            <button type="button" class="btn-sm btn-clr" onclick="clearTime(${t.id})">Clear</button>
+                        </div>
+                    </div>
+                    <div class="fa-section-label">
+                        <span>Functional Ability (FA) Score:</span>
+                        <span id="fa-chosen-${t.id}" style="color:var(--primary);">Not scored</span>
+                    </div>
+                    <div class="fa-grid">
+                        ${[0,1,2,3,4,5].map(v => `
+                            <label>
+                                <input type="radio" name="fa_${t.id}" value="${v}" onchange="calculateAll()">
+                                <div class="fa-box">
+                                    <span class="num">${v}</span>
+                                    <span class="lbl">${faShortLabels[v]}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (t.type === 'weight') {
+                controlsHtml = `
+                    <div class="controls-row">
+                        <div class="strength-grid">
+                            <div class="strength-field">
+                                <label for="weight-max">Max Weight Lifted (lbs, 0–20)</label>
+                                <input type="number" id="weight-max" min="0" max="20" step="0.5" placeholder="0" oninput="calculateAll()">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (t.type === 'grip') {
+                controlsHtml = `
+                    <div class="controls-row">
+                        <div class="strength-grid">
+                            <div class="strength-field">
+                                <label for="grip-1">Trial 1 (kg)</label>
+                                <input type="number" id="grip-1" min="0" step="0.1" placeholder="0.0" oninput="calculateAll()">
+                            </div>
+                            <div class="strength-field">
+                                <label for="grip-2">Trial 2 (kg)</label>
+                                <input type="number" id="grip-2" min="0" step="0.1" placeholder="0.0" oninput="calculateAll()">
+                            </div>
+                            <div class="strength-field">
+                                <label for="grip-3">Trial 3 (kg)</label>
+                                <input type="number" id="grip-3" min="0" step="0.1" placeholder="0.0" oninput="calculateAll()">
+                            </div>
+                            <div class="mean-pill" id="grip-mean-pill">Mean: -- kg</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="task-card" data-group="${t.group}">
+                    <div class="task-header">
+                        <div class="task-title">${t.name}</div>
+                        <span class="pos-badge ${t.type !== 'timed' ? 'strength' : ''}">${t.pos}</span>
+                    </div>
+                    <div class="task-visual-row">
+                        <div class="svg-box">${taskSvgs[t.id]}</div>
+                        <div class="task-cues">
+                            <p><strong>Setup:</strong> ${t.setup}</p>
+                            <p><strong>Task:</strong> ${t.goal}</p>
+                            ${t.cap ? `<div class="cap-note">⚠️ ${t.cap}</div>` : ''}
+                        </div>
+                    </div>
+                    ${controlsHtml}
+                </div>
+            `;
+        }).join('');
+    }
+
+    // ==================== STOPWATCH ENGINE ====================
+    let activeTimerId = null;
+    let timerInterval = null;
+    let timerStartMs = 0;
+
+    function stopActiveTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+        if (activeTimerId !== null) {
+            const btn = document.getElementById(`btn-timer-${activeTimerId}`);
+            if (btn) {
+                btn.textContent = '▶ Start';
+                btn.classList.remove('running');
+            }
+            activeTimerId = null;
+        }
+    }
+
+    function toggleTimer(id) {
+        if (activeTimerId === id) {
+            stopActiveTimer();
+            calculateAll();
+            return;
+        }
+        stopActiveTimer();
+        activeTimerId = id;
+        const input = document.getElementById(`time-${id}`);
+        const btn = document.getElementById(`btn-timer-${id}`);
+        input.classList.remove('maxed');
+        btn.textContent = '⏹ Stop';
+        btn.classList.add('running');
+        timerStartMs = Date.now();
+
+        timerInterval = setInterval(() => {
+            const elapsed = (Date.now() - timerStartMs) / 1000;
+            if (elapsed >= 120) {
+                input.value = '120+';
+                input.classList.add('maxed');
+                stopActiveTimer();
+                calculateAll();
+            } else {
+                input.value = elapsed.toFixed(1);
+            }
+        }, 100);
+    }
+
+    function setMaxTime(id) {
+        if (activeTimerId === id) stopActiveTimer();
+        const input = document.getElementById(`time-${id}`);
+        input.value = '120+';
+        input.classList.add('maxed');
+        calculateAll();
+    }
+
+    function clearTime(id) {
+        if (activeTimerId === id) stopActiveTimer();
+        const input = document.getElementById(`time-${id}`);
+        input.value = '';
+        input.classList.remove('maxed');
+        calculateAll();
+    }
+
+    function handleManualTime(id) {
+        const input = document.getElementById(`time-${id}`);
+        const val = input.value.trim();
+        if (val === '120+' || parseFloat(val) > 120) {
+            input.classList.add('maxed');
+        } else {
+            input.classList.remove('maxed');
+        }
+        calculateAll();
+    }
+
+    // ==================== NAVIGATION & DRAWER ====================
+    function toggleFaRef() {
+        document.getElementById('fa-drawer').classList.toggle('open');
+    }
+
+    function filterTasks(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+
+        const tasksView = document.getElementById('tasks-view');
+        const summaryView = document.getElementById('summary-view');
+
+        if (tab === 'summary') {
+            tasksView.classList.remove('active');
+            summaryView.classList.add('active');
+            calculateAll();
+        } else {
+            summaryView.classList.remove('active');
+            tasksView.classList.add('active');
+            document.querySelectorAll('.task-card').forEach(card => {
+                card.style.display = (tab === 'all' || card.dataset.group === tab) ? 'block' : 'none';
+            });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== SCORING ENGINE ====================
+    function parseTimeValue(raw) {
+        const s = raw.trim();
+        if (!s) return null;
+        if (s === '120+' || s.toLowerCase() === 'unable') return 121;
+        const n = parseFloat(s);
+        if (isNaN(n) || n < 0) return null;
+        return n > 120 ? 121 : n;
+    }
+
+    function calculateAll() {
+        const times = [];
+        let faSum = 0;
+        let faCount = 0;
+
+        wmftTasks.filter(t => t.type === 'timed').forEach(t => {
+            const rawTime = document.getElementById(`time-${t.id}`).value;
+            const parsed = parseTimeValue(rawTime);
+            if (parsed !== null) times.push(parsed);
+
+            const checkedFa = document.querySelector(`input[name="fa_${t.id}"]:checked`);
+            const lbl = document.getElementById(`fa-chosen-${t.id}`);
+            if (checkedFa) {
+                const v = parseInt(checkedFa.value, 10);
+                faSum += v;
+                faCount++;
+                lbl.textContent = `${v} — ${faShortLabels[v]}`;
+            } else {
+                lbl.textContent = 'Not scored';
+            }
+        });
+
+        // Median Time
+        let medianStr = '--';
+        if (times.length > 0) {
+            times.sort((a, b) => a - b);
+            const mid = Math.floor(times.length / 2);
+            const med = times.length % 2 !== 0 ? times[mid] : (times[mid - 1] + times[mid]) / 2;
+            medianStr = med > 120 ? '120+ s' : `${med.toFixed(1)} s`;
+        }
+
+        // Mean FA
+        const meanFaStr = faCount > 0 ? `${(faSum / faCount).toFixed(2)} / 5` : '--';
+
+        // Weight to box
+        const wtRaw = document.getElementById('weight-max').value.trim();
+        const wtStr = wtRaw !== '' ? `${wtRaw} lbs` : '-- lbs';
+
+        // Grip strength (mean of entered trials)
+        const grips = ['grip-1', 'grip-2', 'grip-3']
+            .map(id => parseFloat(document.getElementById(id).value))
+            .filter(v => !isNaN(v));
+        const gripMeanStr = grips.length > 0 ? `${(grips.reduce((a, b) => a + b, 0) / grips.length).toFixed(1)} kg` : '-- kg';
+        document.getElementById('grip-mean-pill').textContent = `Mean: ${gripMeanStr}`;
+
+        // Update Summary & Footer
+        document.getElementById('sum-median').textContent = medianStr;
+        document.getElementById('sum-fa-mean').textContent = meanFaStr;
+        document.getElementById('sum-fa-total').textContent = `${faSum} / 75`;
+        document.getElementById('sum-weight').textContent = wtStr;
+        document.getElementById('sum-grip').textContent = gripMeanStr;
+        document.getElementById('sum-completed').textContent = `${times.length} / 15`;
+
+        document.getElementById('ft-median').textContent = medianStr;
+        document.getElementById('ft-fa').textContent = meanFaStr;
+        document.getElementById('ft-sub').textContent = `FA Total: ${faSum}/75 · Wt: ${wtStr} · Grip: ${gripMeanStr} · Scored: ${times.length}/15`;
+
+        const stats = { medianStr, meanFaStr, faSum, faCount, wtStr, gripMeanStr, timedCount: times.length };
+        document.getElementById('cms-preview').value = generateReport('summary', stats);
+        return stats;
+    }
+
+    // ==================== CMS REPORT & CLIPBOARD ====================
+    function generateReport(mode, s) {
+        const arm = document.getElementById('arm-side').value;
+        const stage = document.getElementById('test-stage').value;
+        let out = `Wolf Motor Function Test (WMFT) — ${arm} [${stage}]\n`;
+        out += `--------------------------------------------------\n`;
+        out += `Median Time (${s.timedCount}/15 tasks): ${s.medianStr}\n`;
+        out += `Mean Functional Ability (FA): ${s.meanFaStr} (Total: ${s.faSum}/75)\n`;
+        out += `Task 7 - Weight to Box: ${s.wtStr}\n`;
+        out += `Task 14 - Mean Grip Strength: ${s.gripMeanStr}\n`;
+
+        if (mode === 'full') {
+            out += `\n=== ITEMIZED RESULTS ===\n`;
+            wmftTasks.forEach(t => {
+                if (t.type === 'timed') {
+                    const tm = document.getElementById(`time-${t.id}`).value.trim() || '-';
+                    const faEl = document.querySelector(`input[name="fa_${t.id}"]:checked`);
+                    const fa = faEl ? `${faEl.value}/5` : '-';
+                    out += `${t.name}: Time=${tm}${tm !== '-' && tm !== '120+' ? 's' : ''}, FA=${fa}\n`;
+                } else if (t.type === 'weight') {
+                    out += `${t.name}: ${s.wtStr}\n`;
+                } else if (t.type === 'grip') {
+                    const g1 = document.getElementById('grip-1').value || '-';
+                    const g2 = document.getElementById('grip-2').value || '-';
+                    const g3 = document.getElementById('grip-3').value || '-';
+                    out += `${t.name}: T1=${g1}, T2=${g2}, T3=${g3} (Mean: ${s.gripMeanStr})\n`;
+                }
+            });
+        }
+        return out;
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyText(mode) {
+        const stats = calculateAll();
+        const text = generateReport(mode, stats);
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+                .then(() => showToast(mode === 'summary' ? 'WMFT Summary copied!' : 'Full WMFT results copied!'))
+                .catch(() => fallbackCopy(text, mode));
+        } else {
+            fallbackCopy(text, mode);
+        }
+    }
+
+    function fallbackCopy(text, mode) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast(mode === 'summary' ? 'WMFT Summary copied!' : 'Full WMFT results copied!');
+        } catch (e) {
+            alert('Copy failed. Please copy directly from the Summary tab.');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function resetAll() {
+        if (!confirm('Reset all WMFT entries and stopwatches?')) return;
+        stopActiveTimer();
+        document.querySelectorAll('input[type="text"], input[type="number"]').forEach(el => {
+            el.value = '';
+            el.classList.remove('maxed');
+        });
+        document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+        calculateAll();
+        filterTasks('all');
+    }
+
+    buildTasks();
+    window.onload = calculateAll;
+</script>
+</body>
+</html>
