@@ -114,7 +114,7 @@
 
         /* Main Layout */
         .main-content {
-            max-width: 920px;
+            max-width: 940px;
             margin: 18px auto;
             padding: 0 12px;
         }
@@ -174,7 +174,7 @@
         /* Visual + Info Grid */
         .task-visual-row {
             display: grid;
-            grid-template-columns: 248px 1fr;
+            grid-template-columns: 272px 1fr;
             gap: 16px;
             margin-bottom: 14px;
             align-items: center;
@@ -191,12 +191,12 @@
         }
 
         .svg-box svg {
-            width: 236px;
-            height: 132px;
+            width: 260px;
+            height: 145px;
             display: block;
         }
 
-        .task-cues { font-size: 0.85rem; line-height: 1.45; color: #334155; }
+        .task-cues { font-size: 0.85rem; line-height: 1.48; color: #334155; }
         .task-cues p { margin-bottom: 6px; }
         .task-cues strong { color: #0f172a; }
 
@@ -367,7 +367,7 @@
         }
 
         .footer-container {
-            max-width: 920px;
+            max-width: 940px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -413,10 +413,10 @@
         }
         #toast.show { visibility: visible; }
 
-        @media (max-width: 680px) {
+        @media (max-width: 700px) {
             .task-visual-row { grid-template-columns: 1fr; }
             .svg-box { width: 100%; }
-            .svg-box svg { width: 100%; max-width: 280px; height: auto; }
+            .svg-box svg { width: 100%; max-width: 300px; height: auto; }
             .fa-grid { grid-template-columns: repeat(3, 1fr); }
             .footer-container { flex-direction: column; text-align: center; }
             .footer-btns { justify-content: center; }
@@ -533,269 +533,376 @@
 </div>
 
 <script>
-    // ==================== CLEAR CLINICAL SVG VISUALIZATIONS (240x135) ====================
+    // ==================== ANATOMICAL & GRASP SVG VISUALIZATIONS (260x145) ====================
     const svgWrap = (tag, inner) => `
-        <svg viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 260 145" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
                 </marker>
             </defs>
-            <rect x="4" y="4" width="150" height="16" rx="4" fill="#e2e8f0"/>
+            <rect x="4" y="4" width="168" height="16" rx="4" fill="#e2e8f0"/>
             <text x="10" y="15" font-size="8.5" font-weight="800" fill="#1e293b">${tag}</text>
             ${inner}
         </svg>`;
 
+    // Reusable anatomical seated person (FRONT VIEW, facing user)
+    const personFront = (x = 56, y = 40) => `
+        <!-- Chair -->
+        <rect x="${x-26}" y="${y+54}" width="52" height="7" rx="2" fill="#94a3b8"/>
+        <line x1="${x-22}" y1="${y+61}" x2="${x-22}" y2="${y+96}" stroke="#64748b" stroke-width="3"/>
+        <line x1="${x+22}" y1="${y+61}" x2="${x+22}" y2="${y+96}" stroke="#64748b" stroke-width="3"/>
+        <!-- Trousers / Legs -->
+        <rect x="${x-18}" y="${y+50}" width="15" height="44" rx="5" fill="#475569"/>
+        <rect x="${x+3}" y="${y+50}" width="15" height="44" rx="5" fill="#475569"/>
+        <!-- Torso (Blue Shirt) -->
+        <path d="M ${x-21} ${y+16} Q ${x} ${y+10} ${x+21} ${y+16} L ${x+18} ${y+55} L ${x-18} ${y+55} Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+        <!-- Neck & Head -->
+        <rect x="${x-5}" y="${y+8}" width="10" height="8" rx="3" fill="#f5cfa8"/>
+        <ellipse cx="${x}" cy="${y}" rx="12" ry="13" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+        <path d="M ${x-12} ${y-2} Q ${x} ${y-17} ${x+12} ${y-2} Q ${x} ${y-8} ${x-12} ${y-2} Z" fill="#334155"/>
+        <!-- Non-tested left arm resting in lap -->
+        <path d="M ${x-20} ${y+22} L ${x-26} ${y+48} L ${x-10} ${y+54}" fill="none" stroke="#f5cfa8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M ${x-20} ${y+22} L ${x-26} ${y+48} L ${x-10} ${y+54}" fill="none" stroke="#9a6b4c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    `;
+
+    // Reusable anatomical seated person (SIDE PROFILE, facing right)
+    const personSide = (x = 48, y = 40, backHighlight = false) => `
+        <!-- Chair -->
+        <line x1="${x-16}" y1="${y+12}" x2="${x-16}" y2="${y+62}" stroke="${backHighlight ? '#22c55e' : '#64748b'}" stroke-width="${backHighlight ? '5' : '3.5'}" stroke-linecap="round"/>
+        <rect x="${x-18}" y="${y+58}" width="44" height="6" rx="2" fill="#94a3b8"/>
+        <line x1="${x-14}" y1="${y+64}" x2="${x-14}" y2="${y+96}" stroke="#64748b" stroke-width="3"/>
+        <line x1="${x+20}" y1="${y+64}" x2="${x+20}" y2="${y+96}" stroke="#64748b" stroke-width="3"/>
+        <!-- Thigh & Lower Leg -->
+        <path d="M ${x-2} ${y+52} L ${x+32} ${y+52} L ${x+32} ${y+94}" fill="none" stroke="#475569" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Torso (Blue Shirt) -->
+        <path d="M ${x-12} ${y+16} L ${x+8} ${y+16} L ${x+12} ${y+55} L ${x-12} ${y+55} Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+        <!-- Neck & Head Profile -->
+        <rect x="${x-5}" y="${y+9}" width="9" height="8" rx="2" fill="#f5cfa8"/>
+        <ellipse cx="${x+1}" cy="${y}" rx="11" ry="12" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+        <path d="M ${x-10} ${y+2} Q ${x-12} ${y-13} ${x+8} ${y-10} Q ${x-2} ${y-5} ${x-6} ${y+4} Z" fill="#334155"/>
+    `;
+
     const taskSvgs = {
-        // 1: FRONT VIEW — Shoulder Abduction (out to side), WHOLE FOREARM flat on table
+        // 1: FRONT VIEW — Shoulder Abduction, ENTIRE FOREARM flat on table
         1: svgWrap('FRONT VIEW · SH. ABDUCTION', `
             <!-- Table on patient's side -->
-            <rect x="112" y="76" width="118" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <line x1="120" y1="86" x2="120" y2="128" stroke="#64748b" stroke-width="3"/>
-            <line x1="222" y1="86" x2="222" y2="128" stroke="#64748b" stroke-width="3"/>
-            <!-- Person facing forward -->
-            <circle cx="54" cy="40" r="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <rect x="34" y="54" width="40" height="44" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <!-- Non-tested arm in lap -->
-            <path d="M 36 60 L 28 84 L 46 92" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-            <!-- Tested arm starting in lap (dashed) -->
-            <path d="M 72 60 L 78 86 L 62 92" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="3,2"/>
-            <!-- Tested arm ABDUCTED out to side, forearm FLAT -->
-            <path d="M 72 60 L 122 72 L 188 72" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Green contact highlight under ENTIRE forearm + hand -->
-            <rect x="120" y="72" width="74" height="5" rx="2" fill="#22c55e"/>
-            <path d="M 88 94 Q 96 64 114 60" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
-            <text x="126" y="100" font-size="8.5" font-weight="800" fill="#15803d">✓ ENTIRE FOREARM</text>
-            <text x="126" y="111" font-size="8" font-weight="700" fill="#475569">+ HAND ON TABLE</text>
+            <rect x="112" y="82" width="136" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="120" y1="92" x2="120" y2="136" stroke="#64748b" stroke-width="3"/>
+            <line x1="238" y1="92" x2="238" y2="136" stroke="#64748b" stroke-width="3"/>
+            ${personFront(56, 40)}
+            <!-- Tested arm ABDUCTED out to side, full forearm flat -->
+            <path d="M 76 60 L 124 76 L 198 76" fill="none" stroke="#9a6b4c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 76 60 L 124 76 L 198 76" fill="none" stroke="#f5cfa8" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Hand flat -->
+            <ellipse cx="206" cy="76" rx="10" ry="5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <!-- Green contact bar under ENTIRE forearm + hand -->
+            <rect x="122" y="79" width="94" height="4.5" rx="2" fill="#22c55e"/>
+            <path d="M 92 98 Q 98 66 116 62" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="124" y="109" font-size="8.5" font-weight="800" fill="#15803d">✓ ENTIRE FOREARM</text>
+            <text x="124" y="121" font-size="8" font-weight="700" fill="#475569">+ HAND FLAT ON TABLE</text>
         `),
 
         // 2: FRONT VIEW — Shoulder Abduction onto BOX, forearm flat, hand drooping
         2: svgWrap('FRONT VIEW · SH. ABDUCTION', `
-            <!-- Table + Box -->
-            <rect x="106" y="88" width="126" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <rect x="132" y="54" width="74" height="34" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-            <text x="158" y="75" font-size="10" fill="#92400e" font-weight="800">BOX</text>
-            <!-- Person facing forward -->
-            <circle cx="48" cy="40" r="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <rect x="28" y="54" width="40" height="44" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <rect x="108" y="94" width="142" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="134" y="58" width="76" height="36" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="160" y="80" font-size="10" fill="#92400e" font-weight="800">BOX</text>
+            ${personFront(52, 42)}
             <!-- Tested arm abducted higher onto box, hand drooping over far edge -->
-            <path d="M 68 60 L 136 50 L 204 50 L 214 62" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Green contact highlight under forearm on box -->
-            <rect x="134" y="50" width="70" height="5" rx="2" fill="#22c55e"/>
-            <path d="M 96 82 Q 100 50 124 44" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
-            <text x="116" y="112" font-size="8.5" font-weight="800" fill="#15803d">✓ FOREARM FLAT ON BOX</text>
-            <text x="116" y="123" font-size="8" font-weight="700" fill="#475569">HAND DROOPS OVER EDGE</text>
+            <path d="M 72 62 L 138 53 L 208 53 L 220 67" fill="none" stroke="#9a6b4c" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 72 62 L 138 53 L 208 53 L 220 67" fill="none" stroke="#f5cfa8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Green contact bar on box -->
+            <rect x="136" y="56" width="74" height="4.5" rx="2" fill="#22c55e"/>
+            <path d="M 96 86 Q 102 52 126 46" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="118" y="118" font-size="8.5" font-weight="800" fill="#15803d">✓ FOREARM FLAT ON BOX</text>
+            <text x="118" y="129" font-size="8" font-weight="700" fill="#475569">HAND DROOPS OVER EDGE</text>
         `),
 
-        // 3: TOP VIEW — Elbow Extension to the side across 40cm line
+        // 3: TOP VIEW — Elbow Extension to side
         3: svgWrap('TOP VIEW · ELBOW EXTENSION', `
-            <!-- Table top -->
-            <rect x="76" y="28" width="154" height="82" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="194" y1="28" x2="194" y2="110" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="197" y="42" font-size="8.5" fill="#dc2626" font-weight="800">40cm</text>
-            <!-- Person top-down (facing UP, table on right) -->
-            <rect x="18" y="44" width="44" height="24" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <circle cx="40" cy="56" r="10" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-            <!-- Start bent arm (dashed) -->
-            <path d="M 60 56 L 94 56 L 94 84" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3,2"/>
-            <!-- Extended arm -->
-            <path d="M 60 56 L 136 56 L 204 56" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="204" cy="56" r="5" fill="#22c55e"/>
-            <path d="M 104 80 L 182 80" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="82" y="124" font-size="8.5" font-weight="800" fill="#15803d">SLIDE HAND ACROSS 40cm LINE</text>
+            <rect x="80" y="28" width="170" height="86" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="208" y1="28" x2="208" y2="114" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="211" y="42" font-size="8.5" fill="#dc2626" font-weight="800">40cm</text>
+            <!-- Top-down shoulders & head -->
+            <rect x="16" y="48" width="52" height="24" rx="11" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+            <ellipse cx="42" cy="60" rx="12" ry="13" fill="#334155"/>
+            <!-- Bent starting arm (ghost) -->
+            <path d="M 66 60 L 104 60 L 104 90" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Extended arm sliding -->
+            <path d="M 66 60 L 144 60 L 214 60" fill="none" stroke="#9a6b4c" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 66 60 L 144 60 L 214 60" fill="none" stroke="#f5cfa8" stroke-width="8.5" stroke-linecap="round"/>
+            <ellipse cx="220" cy="60" rx="9" ry="6" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <circle cx="216" cy="54" r="4" fill="#22c55e"/>
+            <path d="M 114 86 L 194 86" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="84" y="130" font-size="8.5" font-weight="800" fill="#15803d">SLIDE HAND · THUMB PAST 40cm</text>
         `),
 
-        // 4: TOP VIEW — Elbow Extension with 1lb weight (elbow pinned)
+        // 4: TOP VIEW — Elbow Extension with 1lb weight
         4: svgWrap('TOP VIEW · PUSH 1lb WEIGHT', `
-            <rect x="76" y="28" width="154" height="82" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="194" y1="28" x2="194" y2="110" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="197" y="42" font-size="8.5" fill="#dc2626" font-weight="800">40cm</text>
-            <!-- Person top-down -->
-            <rect x="18" y="44" width="44" height="24" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <circle cx="40" cy="56" r="10" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <rect x="80" y="28" width="170" height="86" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="208" y1="28" x2="208" y2="114" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="211" y="42" font-size="8.5" fill="#dc2626" font-weight="800">40cm</text>
+            <rect x="16" y="48" width="52" height="24" rx="11" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+            <ellipse cx="42" cy="60" rx="12" ry="13" fill="#334155"/>
             <!-- Arm pushing weight -->
-            <path d="M 60 56 L 106 56 L 154 56" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
-            <!-- Elbow pin marker -->
-            <circle cx="106" cy="56" r="5" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
-            <text x="82" y="44" font-size="7.5" fill="#92400e" font-weight="800">ELBOW DOWN</text>
+            <path d="M 66 60 L 114 60 L 166 60" fill="none" stroke="#9a6b4c" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 66 60 L 114 60 L 166 60" fill="none" stroke="#f5cfa8" stroke-width="8.5" stroke-linecap="round"/>
+            <!-- Elbow pinned marker -->
+            <circle cx="114" cy="60" r="5" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+            <text x="86" y="46" font-size="7.5" fill="#92400e" font-weight="800">ELBOW DOWN</text>
             <!-- 1 lb Weight -->
-            <rect x="158" y="45" width="26" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-            <text x="163" y="59" font-size="8.5" fill="#1d4ed8" font-weight="800">1lb</text>
-            <path d="M 188 56 L 214 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="80" y="124" font-size="8.5" font-weight="800" fill="#475569">KEEP ELBOW ON TABLE · NO SWATTING</text>
+            <rect x="172" y="48" width="28" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="178" y="63" font-size="8.5" fill="#1d4ed8" font-weight="800">1lb</text>
+            <path d="M 204 60 L 234 60" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="82" y="130" font-size="8.5" font-weight="800" fill="#475569">KEEP ELBOW ON TABLE · NO SWATTING</text>
         `),
 
         // 5: SIDE VIEW — Shoulder Flexion (forward), ONLY HAND touches table
         5: svgWrap('SIDE VIEW · SH. FLEXION', `
-            <!-- Table in front of patient -->
-            <rect x="108" y="78" width="122" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <line x1="116" y1="88" x2="116" y2="128" stroke="#64748b" stroke-width="3"/>
-            <line x1="222" y1="88" x2="222" y2="128" stroke="#64748b" stroke-width="3"/>
-            <!-- 2cm line -->
-            <line x1="126" y1="74" x2="126" y2="90" stroke="#ef4444" stroke-width="2.5"/>
-            <text x="118" y="102" font-size="8" fill="#dc2626" font-weight="800">2cm</text>
-            <!-- Person side profile facing RIGHT -->
-            <circle cx="50" cy="36" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 50 47 L 50 86 L 82 86 L 82 124" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Arm flexing FORWARD, forearm lifted, ONLY HAND touches table -->
-            <path d="M 50 56 L 94 60 L 142 74" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Bright green contact dot ONLY at hand -->
-            <circle cx="144" cy="75" r="6" fill="#22c55e"/>
-            <path d="M 74 80 Q 86 48 124 54" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
-            <text x="132" y="114" font-size="8.5" font-weight="800" fill="#15803d">✓ HAND ONLY PAST 2cm</text>
-            <text x="132" y="125" font-size="8" font-weight="700" fill="#475569">(FOREARM NOT FLAT)</text>
+            <rect x="112" y="84" width="138" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="120" y1="94" x2="120" y2="136" stroke="#64748b" stroke-width="3"/>
+            <line x1="240" y1="94" x2="240" y2="136" stroke="#64748b" stroke-width="3"/>
+            <line x1="132" y1="80" x2="132" y2="96" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="124" y="108" font-size="8" fill="#dc2626" font-weight="800">2cm</text>
+            ${personSide(52, 40)}
+            <!-- Arm flexing FORWARD; elbow lifted off table, ONLY hand touches -->
+            <path d="M 52 60 L 102 64 L 154 80" fill="none" stroke="#9a6b4c" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 52 60 L 102 64 L 154 80" fill="none" stroke="#f5cfa8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="160" cy="80" rx="9" ry="5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <!-- Green contact dot ONLY at heel of hand -->
+            <rect x="150" y="82" width="18" height="4.5" rx="2" fill="#22c55e"/>
+            <path d="M 80 84 Q 92 50 132 58" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="138" y="120" font-size="8.5" font-weight="800" fill="#15803d">✓ HAND ONLY PAST 2cm</text>
+            <text x="138" y="132" font-size="8" font-weight="700" fill="#475569">(FOREARM LIFTED)</text>
         `),
 
-        // 6: SIDE VIEW — Shoulder Flexion (forward) onto BOX, ONLY HAND touches box
+        // 6: SIDE VIEW — Shoulder Flexion onto BOX, ONLY HAND touches box
         6: svgWrap('SIDE VIEW · SH. FLEXION', `
-            <!-- Table + Box -->
-            <rect x="104" y="88" width="126" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <rect x="150" y="54" width="66" height="34" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-            <text x="172" y="75" font-size="10" fill="#92400e" font-weight="800">BOX</text>
-            <!-- Person side profile facing RIGHT -->
-            <circle cx="46" cy="38" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 46 49 L 46 88 L 76 88 L 76 124" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Arm flexing FORWARD & UP, hand past box edge -->
-            <path d="M 46 58 L 106 44 L 166 51" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="168" cy="52" r="6" fill="#22c55e"/>
-            <path d="M 118 82 Q 124 44 148 40" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
-            <text x="112" y="114" font-size="8.5" font-weight="800" fill="#15803d">✓ HEEL OF HAND PAST EDGE</text>
+            <rect x="110" y="94" width="140" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="162" y="58" width="70" height="36" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="186" y="80" font-size="10" fill="#92400e" font-weight="800">BOX</text>
+            ${personSide(50, 42)}
+            <!-- Arm flexing forward & up to box -->
+            <path d="M 50 62 L 112 46 L 176 54" fill="none" stroke="#9a6b4c" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 50 62 L 112 46 L 176 54" fill="none" stroke="#f5cfa8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="182" cy="54" rx="9" ry="5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <rect x="172" y="56" width="18" height="4.5" rx="2" fill="#22c55e"/>
+            <path d="M 124 88 Q 130 46 154 42" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="118" y="122" font-size="8.5" font-weight="800" fill="#15803d">✓ HEEL OF HAND PAST EDGE</text>
         `),
 
         // 7: SIDE VIEW — Weight to Box (Back flat against chair)
         7: svgWrap('SIDE VIEW · LIFT CUFF WT.', `
-            <!-- Chair Back with green check -->
-            <line x1="34" y1="42" x2="34" y2="96" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
-            <text x="10" y="112" font-size="8" font-weight="800" fill="#15803d">BACK FLAT</text>
-            <!-- Table + Box -->
-            <rect x="104" y="88" width="126" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <rect x="154" y="54" width="62" height="34" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-            <text x="174" y="75" font-size="10" fill="#92400e" font-weight="800">BOX</text>
-            <!-- Person -->
-            <circle cx="48" cy="38" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 48 49 L 48 88 L 78 88" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+            <rect x="110" y="94" width="140" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="164" y="58" width="68" height="36" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="186" y="80" font-size="10" fill="#92400e" font-weight="800">BOX</text>
+            ${personSide(50, 42, true)}
+            <text x="10" y="124" font-size="8" font-weight="800" fill="#15803d">BACK FLAT</text>
             <!-- Arm with purple cuff weight -->
-            <path d="M 48 58 L 108 46 L 168 52" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
-            <rect x="102" y="39" width="32" height="16" rx="4" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
-            <text x="106" y="50" font-size="8" fill="#6b21a8" font-weight="800">CUFF</text>
-            <circle cx="170" cy="52" r="5" fill="#22c55e"/>
-            <text x="108" y="114" font-size="8.5" font-weight="800" fill="#6b21a8">NO TRUNK LEAN · MAX LBS</text>
+            <path d="M 50 62 L 114 48 L 178 55" fill="none" stroke="#9a6b4c" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M 50 62 L 114 48 L 178 55" fill="none" stroke="#f5cfa8" stroke-width="8" stroke-linecap="round"/>
+            <rect x="114" y="42" width="34" height="16" rx="4" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+            <text x="119" y="53" font-size="8" fill="#6b21a8" font-weight="800">CUFF</text>
+            <rect x="174" y="56" width="16" height="4.5" rx="2" fill="#22c55e"/>
+            <text x="116" y="124" font-size="8.5" font-weight="800" fill="#6b21a8">NO TRUNK LEAN · MAX LBS</text>
         `),
 
         // 8: SIDE VIEW — Reach & Retrieve (Pull back by bending elbow)
         8: svgWrap('SIDE VIEW · ELBOW FLEXION', `
-            <rect x="92" y="80" width="138" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <line x1="118" y1="74" x2="118" y2="92" stroke="#ef4444" stroke-width="2.5"/>
-            <text x="108" y="104" font-size="8" fill="#dc2626" font-weight="800">8cm</text>
-            <line x1="204" y1="74" x2="204" y2="92" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/>
-            <text x="194" y="104" font-size="8" fill="#475569" font-weight="700">40cm</text>
-            <!-- Person -->
-            <circle cx="44" cy="38" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <path d="M 44 49 L 44 88 L 72 88" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+            <rect x="96" y="86" width="154" height="10" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <line x1="126" y1="80" x2="126" y2="98" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="116" y="110" font-size="8" fill="#dc2626" font-weight="800">8cm</text>
+            <line x1="222" y1="80" x2="222" y2="98" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="212" y="110" font-size="8" fill="#475569" font-weight="700">40cm</text>
+            ${personSide(46, 42)}
             <!-- Extended arm touching 1lb weight -->
-            <path d="M 44 58 L 116 66 L 180 68" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
-            <rect x="182" y="57" width="26" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-            <text x="187" y="71" font-size="8.5" fill="#1d4ed8" font-weight="800">1lb</text>
-            <!-- Pull arrow -->
-            <path d="M 180 46 L 118 46" fill="none" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arr)"/>
-            <text x="92" y="122" font-size="8.5" font-weight="800" fill="#15803d">PULL ACROSS 8cm (BEND ELBOW)</text>
+            <path d="M 46 62 L 124 72 L 196 74" fill="none" stroke="#9a6b4c" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 46 62 L 124 72 L 196 74" fill="none" stroke="#f5cfa8" stroke-width="7.5" stroke-linecap="round"/>
+            <rect x="198" y="62" width="28" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="204" y="77" font-size="8.5" fill="#1d4ed8" font-weight="800">1lb</text>
+            <path d="M 196 50 L 128 50" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+            <text x="98" y="130" font-size="8.5" font-weight="800" fill="#15803d">PULL ACROSS 8cm (BEND ELBOW)</text>
         `),
 
-        // 9: SIDE VIEW — Lift Can to Lips
-        9: svgWrap('SIDE VIEW · CYLINDRICAL GRASP', `
-            <circle cx="64" cy="48" r="18" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-            <line x1="76" y1="54" x2="84" y2="54" stroke="#334155" stroke-width="2.5"/>
-            <rect x="148" y="74" width="32" height="44" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-            <text x="153" y="100" font-size="9.5" fill="#991b1b" font-weight="800">CAN</text>
-            <path d="M 146 74 Q 124 44 92 50" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
-            <text x="18" y="126" font-size="8.5" font-weight="800" fill="#475569">LIFT WITHIN 1" OF LIPS · NO OVERHAND</text>
+        // 9: GRASP CLOSE-UP — Cylindrical Grasp on Can
+        9: svgWrap('GRASP · CYLINDRICAL GRASP', `
+            <!-- Can -->
+            <rect x="120" y="38" width="44" height="72" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <ellipse cx="142" cy="40" rx="22" ry="5" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="131" y="78" font-size="10" fill="#991b1b" font-weight="800">CAN</text>
+            <!-- Palm + 4 fingers wrapping around right side -->
+            <path d="M 196 66 L 236 66 L 236 96 L 196 96 Z" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <rect x="150" y="54" width="48" height="10" rx="5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <rect x="150" y="66" width="48" height="10" rx="5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <rect x="150" y="78" width="48" height="10" rx="5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <rect x="154" y="90" width="42" height="9" rx="4.5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <!-- Thumb opposing on left side -->
+            <rect x="108" y="64" width="26" height="11" rx="5.5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <!-- Face silhouette on left -->
+            <path d="M 36 32 Q 58 32 60 54 L 66 60 L 58 64 Q 58 74 44 76 L 36 76 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+            <path d="M 106 54 Q 88 46 72 56" fill="none" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arr)"/>
+            <rect x="16" y="118" width="228" height="20" rx="4" fill="#fef2f2"/>
+            <text x="24" y="131" font-size="8.5" font-weight="800" fill="#991b1b">THUMB + FINGERS AROUND SIDE · NO OVERHAND</text>
         `),
 
-        // 10: CLOSE-UP — Lift Pencil
-        10: svgWrap('CLOSE-UP · 3-JAW CHUCK', `
-            <rect x="20" y="92" width="200" height="10" rx="2" fill="#cbd5e1"/>
-            <rect x="64" y="48" width="102" height="12" rx="2" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-            <polygon points="166,48 184,54 166,60" fill="#fed7aa" stroke="#ca8a04" stroke-width="1.5"/>
-            <path d="M 115 88 L 115 66" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
-            <text x="130" y="80" font-size="9" fill="#0f766e" font-weight="800">≥ 1.5" UP</text>
-            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">PICK UP ON TABLE (NOT OVER EDGE)</text>
+        // 10: GRASP CLOSE-UP — 3-Jaw Chuck Grasp (Thumb + Index + Middle)
+        10: svgWrap('GRASP · 3-JAW CHUCK (TRIPOD)', `
+            <!-- Table -->
+            <rect x="16" y="106" width="228" height="8" rx="2" fill="#cbd5e1"/>
+            <!-- Yellow 6-sided Pencil -->
+            <rect x="46" y="72" width="144" height="12" rx="2" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+            <polygon points="190,72 210,78 190,84" fill="#fed7aa" stroke="#ca8a04" stroke-width="1.5"/>
+            <!-- Hand from above: Index + Middle on top, Thumb underneath -->
+            <path d="M 136 22 Q 110 26 98 68" fill="none" stroke="#9a6b4c" stroke-width="13" stroke-linecap="round"/>
+            <path d="M 136 22 Q 110 26 98 68" fill="none" stroke="#f5cfa8" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 152 24 Q 128 30 116 68" fill="none" stroke="#9a6b4c" stroke-width="12" stroke-linecap="round"/>
+            <path d="M 152 24 Q 128 30 116 68" fill="none" stroke="#f5cfa8" stroke-width="9.5" stroke-linecap="round"/>
+            <!-- Thumb opposing below pencil -->
+            <path d="M 164 46 Q 154 88 110 86" fill="none" stroke="#9a6b4c" stroke-width="12" stroke-linecap="round"/>
+            <path d="M 164 46 Q 154 88 110 86" fill="none" stroke="#f5cfa8" stroke-width="9.5" stroke-linecap="round"/>
+            <!-- Lift arrow -->
+            <path d="M 74 102 L 74 88" fill="none" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arr)"/>
+            <text x="172" y="42" font-size="8" font-weight="800" fill="#0f766e">INDEX + MIDDLE</text>
+            <text x="172" y="54" font-size="8" font-weight="800" fill="#0f766e">+ THUMB</text>
+            <text x="20" y="132" font-size="8.5" font-weight="800" fill="#475569">LIFT ≥1.5" ON TABLE (NOT OVER EDGE)</text>
         `),
 
-        // 11: CLOSE-UP — Lift Paper Clip
-        11: svgWrap('CLOSE-UP · PINCER GRASP', `
-            <rect x="20" y="92" width="200" height="10" rx="2" fill="#cbd5e1"/>
-            <rect x="86" y="48" width="68" height="20" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5"/>
-            <rect x="98" y="54" width="44" height="8" rx="4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-            <path d="M 120 88 L 120 72" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
-            <text x="134" y="83" font-size="9" fill="#0f766e" font-weight="800">≥ 0.5" UP</text>
-            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">THUMB + INDEX · NOT OVER EDGE</text>
+        // 11: GRASP CLOSE-UP — Pincer Grasp (Thumb + Index Pad)
+        11: svgWrap('GRASP · PINCER (THUMB+INDEX)', `
+            <rect x="16" y="106" width="228" height="8" rx="2" fill="#cbd5e1"/>
+            <!-- Paper clip -->
+            <rect x="92" y="72" width="58" height="16" rx="8" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+            <rect x="102" y="76" width="38" height="8" rx="4" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            <!-- Index finger curving down from right -->
+            <path d="M 206 38 Q 160 22 126 68" fill="none" stroke="#9a6b4c" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 206 38 Q 160 22 126 68" fill="none" stroke="#f5cfa8" stroke-width="11" stroke-linecap="round"/>
+            <!-- Thumb curving up from right -->
+            <path d="M 206 66 Q 168 96 126 88" fill="none" stroke="#9a6b4c" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 206 66 Q 168 96 126 88" fill="none" stroke="#f5cfa8" stroke-width="11" stroke-linecap="round"/>
+            <!-- Green pinch contact -->
+            <circle cx="122" cy="79" r="5" fill="#22c55e"/>
+            <path d="M 70 102 L 70 74" fill="none" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arr)"/>
+            <text x="24" y="92" font-size="8.5" font-weight="800" fill="#0f766e">≥ 0.5" UP</text>
+            <text x="22" y="132" font-size="8.5" font-weight="800" fill="#475569">PADS OF THUMB &amp; INDEX · NOT OVER EDGE</text>
         `),
 
-        // 12: FRONT VIEW — Stack Checkers
-        12: svgWrap('FRONT VIEW · STACK 3 CHECKERS', `
-            <rect x="20" y="94" width="200" height="10" rx="2" fill="#cbd5e1"/>
-            <rect x="34" y="80" width="38" height="12" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="3,2"/>
-            <rect x="168" y="80" width="38" height="12" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="3,2"/>
-            <rect x="101" y="80" width="38" height="12" rx="3" fill="#1e293b"/>
-            <rect x="101" y="66" width="38" height="12" rx="3" fill="#0f766e"/>
-            <rect x="101" y="52" width="38" height="12" rx="3" fill="#22c55e"/>
-            <path d="M 53 76 Q 66 44 96 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <path d="M 187 76 Q 174 44 144 56" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">TOP 2 CHECKERS OFF TABLE SURFACE</text>
+        // 12: FRONT VIEW — Stack Checkers with Hand
+        12: svgWrap('FRONT VIEW · STACK CHECKERS', `
+            <rect x="18" y="102" width="224" height="10" rx="2" fill="#cbd5e1"/>
+            <rect x="32" y="88" width="42" height="12" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="3,2"/>
+            <rect x="186" y="88" width="42" height="12" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="3,2"/>
+            <rect x="109" y="88" width="42" height="12" rx="3" fill="#1e293b"/>
+            <rect x="109" y="74" width="42" height="12" rx="3" fill="#0f766e"/>
+            <rect x="109" y="56" width="42" height="12" rx="3" fill="#22c55e"/>
+            <!-- Fingers holding top checker -->
+            <path d="M 102 30 L 106 62" fill="none" stroke="#9a6b4c" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 102 30 L 106 62" fill="none" stroke="#f5cfa8" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 158 30 L 154 62" fill="none" stroke="#9a6b4c" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 158 30 L 154 62" fill="none" stroke="#f5cfa8" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 54 84 Q 68 50 98 60" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <path d="M 206 84 Q 192 50 162 60" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="24" y="130" font-size="8.5" font-weight="800" fill="#475569">STACK 2 ENDS ON CENTER (OFF TABLE)</text>
         `),
 
         // 13: TOP VIEW — Flip Cards
-        13: svgWrap('TOP VIEW · FLIP SIDE-TO-SIDE', `
-            <rect x="22" y="30" width="196" height="72" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-            <rect x="38" y="42" width="42" height="48" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
-            <rect x="99" y="42" width="42" height="48" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
-            <rect x="160" y="42" width="42" height="48" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
-            <path d="M 46 66 Q 59 46 72 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <path d="M 107 66 Q 120 46 133 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <path d="M 168 66 Q 181 46 194 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
-            <text x="20" y="122" font-size="8.5" font-weight="800" fill="#475569">TESTED SIDE → CENTER → OPPOSITE</text>
+        13: svgWrap('TOP VIEW · SLIDE &amp; FLIP CARDS', `
+            <rect x="20" y="30" width="220" height="72" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="36" y="42" width="48" height="52" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+            <rect x="106" y="42" width="48" height="52" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+            <rect x="176" y="42" width="48" height="52" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+            <!-- Hand pinching card edge -->
+            <ellipse cx="60" cy="96" rx="12" ry="7" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <path d="M 46 66 Q 60 44 74 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <path d="M 116 66 Q 130 44 144 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <path d="M 186 66 Q 200 44 214 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="16" y="122" font-size="8.5" font-weight="800" fill="#15803d">SLIDE OVER EDGE → FLIP SIDE-TO-SIDE</text>
+            <text x="16" y="134" font-size="8" font-weight="700" fill="#475569">ORDER: TESTED SIDE → CENTER → OPPOSITE</text>
         `),
 
-        // 14: CLOSE-UP — Grip Strength
-        14: svgWrap('STRENGTH · DYNAMOMETER', `
-            <rect x="86" y="28" width="68" height="72" rx="12" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
-            <circle cx="120" cy="50" r="15" fill="white" stroke="#7e22ce" stroke-width="1.8"/>
-            <line x1="120" y1="50" x2="130" y2="42" stroke="#dc2626" stroke-width="2.5"/>
-            <rect x="102" y="72" width="36" height="16" rx="4" fill="#7e22ce"/>
-            <text x="28" y="122" font-size="8.5" font-weight="800" fill="#6b21a8">2ND SETTING · 3 TRIALS (MEAN KG)</text>
+        // 14: STRENGTH — Hand Gripping Dynamometer
+        14: svgWrap('STRENGTH · GRIP DYNAMOMETER', `
+            <!-- Dynamometer body -->
+            <rect x="86" y="28" width="66" height="80" rx="12" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+            <circle cx="119" cy="52" r="16" fill="white" stroke="#7e22ce" stroke-width="1.8"/>
+            <line x1="119" y1="52" x2="130" y2="43" stroke="#dc2626" stroke-width="2.5"/>
+            <!-- Handle -->
+            <rect x="102" y="76" width="34" height="22" rx="5" fill="#7e22ce"/>
+            <!-- Fingers gripping handle -->
+            <rect x="116" y="74" width="36" height="8" rx="4" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.2"/>
+            <rect x="116" y="83" width="36" height="8" rx="4" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.2"/>
+            <rect x="116" y="92" width="34" height="8" rx="4" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.2"/>
+            <text x="26" y="130" font-size="8.5" font-weight="800" fill="#6b21a8">2ND SETTING · SQUEEZE ≥3s × 3 TRIALS</text>
         `),
 
-        // 15: FRONT VIEW — Turn Key in Lock
-        15: svgWrap('FRONT VIEW · LATERAL PINCER', `
-            <circle cx="120" cy="66" r="28" fill="#ffffff" stroke="#475569" stroke-width="2.2"/>
-            <line x1="120" y1="42" x2="120" y2="90" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 84 60 A 38 38 0 0 1 156 60" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
-            <text x="166" y="64" font-size="9" fill="#0f766e" font-weight="800">90°</text>
-            <text x="58" y="64" font-size="9" fill="#0f766e" font-weight="800">90°</text>
-            <text x="24" y="122" font-size="8.5" font-weight="800" fill="#475569">TESTED SIDE → OPPOSITE → VERTICAL</text>
+        // 15: GRASP CLOSE-UP — Lateral Pincer (Key) Grasp
+        15: svgWrap('GRASP · LATERAL PINCER (KEY)', `
+            <!-- Lock cylinder -->
+            <circle cx="76" cy="70" r="28" fill="#ffffff" stroke="#475569" stroke-width="2.2"/>
+            <!-- Key blade -->
+            <rect x="72" y="54" width="8" height="32" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+            <!-- Key bow held by lateral pincer -->
+            <rect x="76" y="62" width="44" height="16" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+            <!-- Curled index finger underneath key -->
+            <path d="M 188 94 Q 142 96 106 82" fill="none" stroke="#9a6b4c" stroke-width="15" stroke-linecap="round"/>
+            <path d="M 188 94 Q 142 96 106 82" fill="none" stroke="#f5cfa8" stroke-width="12" stroke-linecap="round"/>
+            <!-- Thumb pressing on top/side of key -->
+            <path d="M 188 64 Q 144 54 106 66" fill="none" stroke="#9a6b4c" stroke-width="15" stroke-linecap="round"/>
+            <path d="M 188 64 Q 144 54 106 66" fill="none" stroke="#f5cfa8" stroke-width="12" stroke-linecap="round"/>
+            <!-- Rotation arc -->
+            <path d="M 46 50 A 36 36 0 0 1 106 50" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+            <text x="16" y="128" font-size="8.5" font-weight="800" fill="#475569">TURN: TESTED SIDE → OPPOSITE → VERTICAL</text>
         `),
 
-        // 16: TOP VIEW — Fold Towel
-        16: svgWrap('TOP VIEW · 2-STEP FOLD', `
-            <rect x="36" y="32" width="168" height="68" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-            <line x1="36" y1="66" x2="204" y2="66" stroke="#0284c7" stroke-dasharray="5,3" stroke-width="2"/>
-            <line x1="120" y1="32" x2="120" y2="100" stroke="#0f766e" stroke-dasharray="5,3" stroke-width="2.5"/>
-            <text x="46" y="54" font-size="9" fill="#0369a1" font-weight="800">1. Both hands</text>
-            <text x="128" y="88" font-size="9" fill="#0f766e" font-weight="800">2. Tested UE</text>
-            <text x="26" y="122" font-size="8.5" font-weight="800" fill="#475569">LENGTHWISE → HALF WIDTHWISE</text>
+        // 16: 2-STEP VISUAL — Fold Towel
+        16: svgWrap('2-STEP VISUAL · FOLD TOWEL', `
+            <!-- STEP 1 PANEL -->
+            <rect x="8" y="26" width="116" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="14" y="39" font-size="8.5" font-weight="800" fill="#0369a1">STEP 1: BOTH HANDS</text>
+            <!-- Flat towel -->
+            <rect x="20" y="48" width="92" height="50" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+            <line x1="20" y1="73" x2="112" y2="73" stroke="#0284c7" stroke-dasharray="4,3" stroke-width="1.8"/>
+            <!-- Two hands on far corners -->
+            <circle cx="28" cy="50" r="6" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.2"/>
+            <circle cx="104" cy="50" r="6" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.2"/>
+            <path d="M 66 52 L 66 90" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="20" y="112" font-size="7.8" font-weight="700" fill="#475569">Fold lengthwise (top→bottom)</text>
+
+            <!-- STEP 2 PANEL -->
+            <rect x="132" y="26" width="120" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="138" y="39" font-size="8.5" font-weight="800" fill="#0f766e">STEP 2: TESTED ARM ONLY</text>
+            <!-- Half-folded towel -->
+            <rect x="144" y="60" width="96" height="32" rx="3" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <line x1="192" y1="60" x2="192" y2="92" stroke="#0f766e" stroke-dasharray="4,3" stroke-width="2"/>
+            <!-- One hand on tested side -->
+            <circle cx="232" cy="76" r="6.5" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.2"/>
+            <path d="M 226 68 Q 192 44 162 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="140" y="112" font-size="7.8" font-weight="700" fill="#475569">Fold widthwise (side→side)</text>
+            <text x="22" y="135" font-size="8.2" font-weight="800" fill="#15803d">ENDS ALIGNED WITHIN ~1.5 INCHES</text>
         `),
 
         // 17: STANDING — Lift Basket to 44" Bedside Table
         17: svgWrap('STANDING · LIFT TO 44" TABLE', `
-            <rect x="26" y="88" width="84" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
-            <text x="30" y="108" font-size="8" fill="#475569" font-weight="700">29" DESK</text>
-            <rect x="126" y="42" width="96" height="8" rx="2" fill="#94a3b8" stroke="#475569"/>
-            <line x1="214" y1="50" x2="214" y2="112" stroke="#64748b" stroke-width="3"/>
-            <text x="134" y="64" font-size="8" fill="#475569" font-weight="800">44" BEDSIDE TABLE</text>
-            <rect x="46" y="64" width="38" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-            <text x="56" y="80" font-size="9" fill="#92400e" font-weight="800">3lb</text>
-            <path d="M 74 60 Q 98 20 154 32" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
-            <text x="26" y="124" font-size="8.5" font-weight="800" fill="#15803d">FAR EDGE PAST FAR EDGE · FEET STILL</text>
+            <!-- Standing person -->
+            <ellipse cx="42" cy="34" rx="10" ry="11" fill="#f5cfa8" stroke="#9a6b4c" stroke-width="1.5"/>
+            <path d="M 32 32 Q 42 18 52 32 Q 42 26 32 32 Z" fill="#334155"/>
+            <rect x="30" y="46" width="24" height="40" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+            <rect x="32" y="86" width="9" height="44" rx="3" fill="#475569"/>
+            <rect x="43" y="86" width="9" height="44" rx="3" fill="#475569"/>
+            <!-- 29" Desk + 44" Bedside Table -->
+            <rect x="76" y="92" width="76" height="8" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <rect x="156" y="48" width="92" height="8" rx="2" fill="#94a3b8" stroke="#475569"/>
+            <line x1="240" y1="56" x2="240" y2="128" stroke="#64748b" stroke-width="3"/>
+            <!-- 3lb Basket -->
+            <rect x="92" y="68" width="40" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <path d="M 100 68 Q 112 54 124 68" fill="none" stroke="#92400e" stroke-width="2.5"/>
+            <text x="103" y="84" font-size="9" fill="#92400e" font-weight="800">3lb</text>
+            <!-- Arm grasping handle underneath -->
+            <path d="M 52 54 L 84 68 L 108 62" fill="none" stroke="#9a6b4c" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 52 54 L 84 68 L 108 62" fill="none" stroke="#f5cfa8" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M 124 58 Q 144 26 188 38" fill="none" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arr)"/>
+            <text x="160" y="70" font-size="8" font-weight="800" fill="#475569">44" TABLE</text>
+            <text x="76" y="132" font-size="8.2" font-weight="800" fill="#15803d">GRASP UNDER HANDLE · FEET STILL</text>
         `)
     };
 
@@ -859,23 +966,23 @@
         },
         {
             id: 9, group: 'hand', type: 'timed', name: '9. Lift can',
-            pos: 'Chair: Front',
+            pos: 'Chair: Front · Cylindrical Grasp',
             setup: 'Unopened 12-oz can at midline, beyond 20-cm line.',
-            goal: 'Lift can to within ~1 inch of lips using cylindrical grasp (no overhand grasp).',
+            goal: 'Lift can to within ~1 inch of lips using cylindrical grasp (thumb opposing fingers around side; no overhand).',
             cap: 'If overhand grasp used, repeat once; if still incorrect → 120+.'
         },
         {
             id: 10, group: 'hand', type: 'timed', name: '10. Lift pencil',
-            pos: 'Chair: Front',
+            pos: 'Chair: Front · 3-Jaw Chuck',
             setup: '7" 6-sided pencil parallel at 20-cm line.',
-            goal: 'Pick up pencil on table (not over edge) using 3-jaw chuck grasp; lift ≥1.5".',
+            goal: 'Pick up pencil on table (not over edge) using 3-jaw chuck grasp (thumb + index + middle); lift ≥1.5".',
             cap: 'Max FA = 2 if wrong grasp; Max FA = 3 if immediately dropped.'
         },
         {
             id: 11, group: 'hand', type: 'timed', name: '11. Lift paper clip',
-            pos: 'Chair: Front',
+            pos: 'Chair: Front · Pincer Grasp',
             setup: '2" coated paper clip at 20-cm line (wide end toward tested side).',
-            goal: 'Pick up on table (not over edge) with pincer grasp; lift ≥0.5".',
+            goal: 'Pick up on table (not over edge) with pincer grasp (thumb + index pads); lift ≥0.5".',
             cap: 'Max FA = 2 if wrong grasp; Max FA = 3 if immediately dropped.'
         },
         {
@@ -887,7 +994,7 @@
         },
         {
             id: 13, group: 'hand', type: 'timed', name: '13. Flip cards',
-            pos: 'Chair: Front',
+            pos: 'Chair: Front · Pincer Grasp',
             setup: '3 index cards (3"×5") at 20-cm line, 3-cm apart.',
             goal: 'Slide each over table edge & flip side-to-side (tested side → center → opposite).',
             cap: 'Max FA = 2 if >2 attempts on any card; Max FA = 3 if not flipped side-to-side.'
@@ -901,17 +1008,17 @@
         },
         {
             id: 15, group: 'hand', type: 'timed', name: '15. Turn key in lock',
-            pos: 'Chair: Front',
+            pos: 'Chair: Front · Lateral Pincer',
             setup: '45° lock board at 8-cm line, centered.',
-            goal: 'Lateral pincer grasp: turn key to tested side → opposite side → back to vertical.',
+            goal: 'Lateral pincer (key) grasp: turn key to tested side → opposite side → back to vertical.',
             cap: 'Max FA = 3 if wrong sequence or non-lateral pincer grasp.'
         },
         {
             id: 16, group: 'hand', type: 'timed', name: '16. Fold towel',
-            pos: 'Chair: Front',
-            setup: 'Face towel flat at 8-cm line.',
-            goal: 'Grasp far corners with both hands & fold lengthwise; then fold in half widthwise with tested arm only.',
-            cap: 'Ends should be aligned within ~1.5 inches.'
+            pos: 'Chair: Front · 2-Step Fold',
+            setup: 'Face towel laid flat at 8-cm line, centered; hands on thighs.',
+            goal: '<strong>Step 1 (Both hands):</strong> Grasp the two far corners and fold towel in half lengthwise (toward body).<br><strong>Step 2 (Tested arm only):</strong> From the tested side, fold towel in half widthwise (side-to-side) so ends align within ~1.5".',
+            cap: 'Timing stops when the towel is completely folded flat on the table.'
         },
         {
             id: 17, group: 'hand', type: 'timed', name: '17. Lift basket',
